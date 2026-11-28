@@ -456,14 +456,27 @@ var SUPABASE_URL="https://azbttrpklydxhfvjbpyc.supabase.co";
 var SUPABASE_KEY="sb_publishable_-5sVUYfiJjmGtxzytZV89g_6iNK3UtW";
 var DOM="@arhiv-gradiv.si",sb=null,LINKS={};
 var GRADIVA=[
-  {n:"Kazensko pravo",y:"1. letnik",t:"Izpiti",i:"⚖️",h:225},{n:"Kazensko pravo",y:"1. letnik",t:"Zapiski",i:"⚖️",h:225},
-  {n:"Prekrškovno pravo",y:"1. letnik",t:"Izpiti",i:"📜",h:265},{n:"Prekrškovno pravo",y:"2. letnik",t:"Zapiski",i:"📜",h:265},
-  {n:"Policijska pooblastila",y:"2. letnik",t:"Izpiti",i:"🚔",h:340},{n:"Policijska pooblastila",y:"2. letnik",t:"Zapiski",i:"🚔",h:340},
-  {n:"Kriminalistika",y:"2. letnik",t:"Izpiti",i:"🔍",h:30},{n:"Kriminalistika",y:"2. letnik",t:"Zapiski",i:"🔍",h:30},
-  {n:"Cestni promet",y:"1. letnik",t:"Izpiti",i:"🚦",h:150},{n:"Prva pomoč",y:"1. letnik",t:"Zapiski",i:"🩹",h:0},
-  {n:"Telesna vzgoja in samoobramba",y:"2. letnik",t:"Gradiva",i:"🥋",h:190},{n:"Ostala gradiva",y:"Vsi letniki",t:"Gradiva",i:"📁",h:250}
+  {n:"Etika in človekove pravice",y:"1. letnik",t:"Izpiti",i:"🤝",h:200},
+  {n:"Etika in človekove pravice",y:"1. letnik",t:"Zapiski",i:"🤝",h:200},
+  {n:"Policija v družbi (PDR)",y:"1. letnik",t:"Izpiti",i:"🏛️",h:265},
+  {n:"Policija v družbi (PDR)",y:"1. letnik",t:"Zapiski",i:"🏛️",h:265},
+  {n:"Policijska pooblastila s praktičnim postopkom 1",y:"1. letnik",t:"Izpiti",i:"🚔",h:340},
+  {n:"Policijska pooblastila s praktičnim postopkom 1",y:"1. letnik",t:"Zapiski",i:"🚔",h:340},
+  {n:"Policijska taktika in oborožitev 1",y:"1. letnik",t:"Izpiti",i:"🛡️",h:30},
+  {n:"Policijska taktika in oborožitev 1",y:"1. letnik",t:"Zapiski",i:"🛡️",h:30},
+  {n:"Policijska uporaba borilnih veščin in psihofizična priprava 1",y:"1. letnik",t:"Izpiti",i:"🥋",h:190},
+  {n:"Policijska uporaba borilnih veščin in psihofizična priprava 1",y:"1. letnik",t:"Zapiski",i:"🥋",h:190},
+  {n:"Postopek o prekrških",y:"1. letnik",t:"Izpiti",i:"📜",h:150},
+  {n:"Postopek o prekrških",y:"1. letnik",t:"Zapiski",i:"📜",h:150},
+  {n:"Psihologija in komunikacija",y:"1. letnik",t:"Izpiti",i:"💬",h:300},
+  {n:"Psihologija in komunikacija",y:"1. letnik",t:"Zapiski",i:"💬",h:300},
+  {n:"Uvod v pravo",y:"1. letnik",t:"Izpiti",i:"⚖️",h:225},
+  {n:"Uvod v pravo",y:"1. letnik",t:"Zapiski",i:"⚖️",h:225},
+  {n:"Varovanje podatkov in informacijska tehnologija",y:"1. letnik",t:"Izpiti",i:"💻",h:170},
+  {n:"Varovanje podatkov in informacijska tehnologija",y:"1. letnik",t:"Zapiski",i:"💻",h:170},
+  {n:"Ostala gradiva",y:"Vsi letniki",t:"Gradiva",i:"📁",h:250}
 ];
-GRADIVA.forEach(function(g,i){g.k="g"+i});
+GRADIVA.forEach(function(g){g.k=g.n+" | "+g.t});
 var FOLD=GRADIVA;
 function showAuth(mode,msg){
   $("app").classList.add("hide");$("auth").classList.remove("hide");
