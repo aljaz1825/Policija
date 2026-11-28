@@ -240,6 +240,8 @@ button,input,select{font:inherit;color:inherit}
 .sc{display:flex;gap:12px;align-items:flex-start;padding:11px 14px;border-radius:14px;border:1px solid var(--line);background:var(--raise);min-width:200px;flex:1 1 210px;max-width:340px}
 .sc time{font:700 14px var(--body);white-space:nowrap}.sc b{display:block;font-weight:600}.sc span{display:block;color:var(--mut);font-size:13px;margin-top:1px}
 .sc .x{margin-left:auto;border:0;background:none;color:var(--mut);cursor:pointer;font:inherit;font-size:12.5px;padding:0}.sc .x:hover{color:var(--danger)}
+.wd h3 small{display:block;font:500 12.5px var(--body);color:var(--mut);letter-spacing:0;margin-top:3px}
+.wnav{display:flex;gap:8px;align-items:center;margin:0 0 6px;flex-wrap:wrap}.wnav b{font:700 16px var(--body);min-width:170px;text-align:center}
 .none2{color:var(--mut);font-size:14px;padding:8px 0}
 .ch-h select{flex:1;min-width:0;height:34px;border-radius:10px;border:1px solid var(--line);background:var(--bg);color:var(--ink);font:600 13.5px var(--body);padding:0 8px}
 @media (max-width:640px){.wd{grid-template-columns:1fr;gap:8px}.ex{flex-wrap:wrap}}
@@ -330,8 +332,9 @@ button,input,select{font:inherit;color:inherit}
     </section>
     <section id="v-urnik" class="view hide">
       <h1 class="t">Urnik predavanj</h1>
-      <p class="lead">Tedenski pregled. Termine ureja administrator.</p>
+      <p class="lead">Urnik razreda 1C po tednih. Termine ureja administrator.</p>
       <div class="bar2"><div class="seg" id="uy" role="group" aria-label="Letnik"></div><button class="b pri hide" id="uadd" data-ico="plus">Dodaj termin</button></div>
+      <div class="wnav"><button class="b sm sq" id="wp" data-ico="prev" aria-label="Prejšnji teden"></button><b id="wl"></b><button class="b sm sq" id="wn" data-ico="next" aria-label="Naslednji teden"></button><button class="b sm ghost" id="wt">Ta teden</button></div>
       <div id="wk"></div>
     </section>
     <section id="home">
@@ -397,13 +400,14 @@ button,input,select{font:inherit;color:inherit}
 <div id="scd" class="ov hide" role="dialog" aria-modal="true" aria-labelledby="sct"><div class="dlg" style="width:min(520px,100%)">
   <div class="dh"><h2 id="sct">Nov termin</h2><button class="b sm sq ghost" id="scx" data-ico="x" aria-label="Zapri"></button></div>
   <div class="db">
-    <div class="field"><label for="sd">Dan</label><select id="sd"><option value="1">Ponedeljek</option><option value="2">Torek</option><option value="3">Sreda</option><option value="4">Četrtek</option><option value="5">Petek</option><option value="6">Sobota</option></select></div>
+    <div class="field"><label for="sd">Datum</label><input id="sd" type="date"></div>
     <div class="field"><label for="sy">Letnik</label><select id="sy"><option>1. letnik</option><option>2. letnik</option></select></div>
     <div class="field"><label for="sa">Od</label><input id="sa" type="time" value="08:00"></div>
     <div class="field"><label for="sb2">Do</label><input id="sb2" type="time" value="09:30"></div>
     <div class="field"><label for="ss">Predmet</label><select id="ss"></select></div>
     <div class="field"><label for="sr">Prostor (neobvezno)</label><input id="sr" maxlength="60"></div>
     <div class="field"><label for="sn">Opomba (neobvezno)</label><input id="sn" maxlength="120"></div>
+    <label style="display:flex;gap:8px;align-items:center;margin:0 0 16px;font-size:14.5px"><input type="checkbox" id="srep" style="width:auto;height:auto"> Ponavljaj vsak teden</label>
     <button class="b pri wide" id="scs">Shrani termin</button>
   </div>
 </div></div>
@@ -709,29 +713,40 @@ async function loadSched(){
   if(r.error){SCERR=true;SCHED=[]}else{SCERR=false;SCHED=r.data||[]}
   if(VIEW==="urnik")renderSched();
 }
+function iso(d){return d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0")}
+function mondayOf(d){var x=new Date(d.getFullYear(),d.getMonth(),d.getDate());x.setDate(x.getDate()-((x.getDay()+6)%7));return x}
+var WEEK=(function(){var n=today0(),m=mondayOf(n);if(n.getDay()===0||n.getDay()===6)m.setDate(m.getDate()+7);return m})();
+function shiftWeek(k){WEEK=new Date(WEEK.getFullYear(),WEEK.getMonth(),WEEK.getDate()+7*k);renderSched()}
+$("wp").onclick=function(){shiftWeek(-1)};$("wn").onclick=function(){shiftWeek(1)};
+$("wt").onclick=function(){var n=today0(),m=mondayOf(n);if(n.getDay()===0||n.getDay()===6)m.setDate(m.getDate()+7);WEEK=m;renderSched()};
 function renderSched(){
   ysegs("uy",ufy,function(v){ufy=v;renderSched()},["1. letnik","2. letnik"]);
   $("uadd").classList.toggle("hide",!me.admin);
+  var end=new Date(WEEK.getFullYear(),WEEK.getMonth(),WEEK.getDate()+4);
+  $("wl").textContent=WEEK.getDate()+". "+(WEEK.getMonth()+1)+". do "+end.getDate()+". "+(end.getMonth()+1)+". "+end.getFullYear();
   var el=$("wk");if(SCERR)return setupMsg(el,"Lastnik mora v Supabase zagnati datoteko vse.sql.");
-  el.textContent="";var L=SCHED.filter(function(x){return x.year===ufy}),td=(new Date().getDay()+6)%7+1;
-  if(!L.length){var e=mk("div",null,"empty");e.appendChild(mk("h3","Urnik še ni vnesen"));e.appendChild(mk("p",me.admin?"Dodaj prvi termin z gumbom zgoraj.":"Administrator ga bo dodal."));el.appendChild(e);return}
+  el.textContent="";var L=SCHED.filter(function(x){return x.year===ufy}),tdi=iso(today0()),any=false;
   for(var d=1;d<=6;d++){
-    var day=L.filter(function(x){return x.wd===d});if(d===6&&!day.length)continue;
-    var row=mk("div",null,"wd"+(d===td?" today":""));row.appendChild(mk("h3",DAYS[d-1]));
+    var dt=new Date(WEEK.getFullYear(),WEEK.getMonth(),WEEK.getDate()+d-1),di=iso(dt);
+    var day=L.filter(function(x){return x.on_date?x.on_date===di:x.wd===d}).sort(function(a,b){return a.starts<b.starts?-1:a.starts>b.starts?1:0});
+    if(d===6&&!day.length)continue;if(day.length)any=true;
+    var row=mk("div",null,"wd"+(di===tdi?" today":"")),h=mk("h3",DAYS[d-1]);h.appendChild(mk("small",dt.getDate()+". "+(dt.getMonth()+1)+"."));row.appendChild(h);
     var sl=mk("div",null,"sl");
     if(!day.length)sl.appendChild(mk("div","Ni predavanj","none2"));
     day.forEach(function(x){
       var c=mk("div",null,"sc");c.appendChild(mk("time",x.starts+" do "+x.ends));var t=mk("div");t.appendChild(mk("b",x.subject));
-      if(x.room)t.appendChild(mk("span",x.room));if(x.note)t.appendChild(mk("span",x.note));c.appendChild(t);
+      if(x.room)t.appendChild(mk("span",x.room));if(x.note)t.appendChild(mk("span",x.note));if(!x.on_date)t.appendChild(mk("span","Vsak teden"));c.appendChild(t);
       if(me.admin){var b=mk("button","Izbriši","x");b.setAttribute("aria-label","Izbriši termin "+x.subject);b.onclick=async function(){if(!confirm("Izbrišem termin?"))return;var q=await sb.from("schedule").delete().eq("id",x.id);if(q.error)toast("Brisanje ni uspelo.");else loadSched()};c.appendChild(b)}
       sl.appendChild(c)});
     row.appendChild(sl);el.appendChild(row)}
+  if(!any){var e=mk("div",null,"empty");e.appendChild(mk("h3","Ta teden urnik še ni vnesen"));e.appendChild(mk("p",me.admin?"Dodaj termin z gumbom zgoraj ali preklopi na drug teden.":"Preklopi na drug teden ali počakaj, da ga administrator doda."));el.appendChild(e)}
 }
-$("uadd").onclick=function(){fillSel("ss");$("sy").value=ufy;$("sr").value="";$("sn").value="";openDlg("scd");$("sa").focus()};
+$("uadd").onclick=function(){fillSel("ss");$("sy").value=ufy;$("sr").value="";$("sn").value="";$("sd").value=iso(WEEK);$("srep").checked=false;openDlg("scd");$("sd").focus()};
 $("scs").onclick=async function(){
   var a=$("sa").value,b=$("sb2").value;if(!a||!b)return toast("Vpiši uro začetka in konca.");if(b<=a)return toast("Konec mora biti po začetku.");
+  var dd=$("sd").value;if(!dd)return toast("Izberi datum.");var wd=(dparse(dd).getDay()+6)%7+1;if(wd>6)return toast("Izberi dan od ponedeljka do sobote.");
   $("scs").disabled=true;
-  var q=await sb.from("schedule").insert({wd:+$("sd").value,year:$("sy").value,starts:a,ends:b,subject:$("ss").value,room:$("sr").value.trim()||null,note:$("sn").value.trim()||null});
+  var q=await sb.from("schedule").insert({wd:wd,on_date:$("srep").checked?null:dd,year:$("sy").value,starts:a,ends:b,subject:$("ss").value,room:$("sr").value.trim()||null,note:$("sn").value.trim()||null});
   $("scs").disabled=false;if(q.error)return toast("Termina ni mogoče shraniti.");
   closeDlg("scd");toast("Termin dodan.");loadSched();
 };
