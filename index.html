@@ -204,6 +204,34 @@ button,input,select{font:inherit;color:inherit}
 .dropall span{color:#c4d0e3}
 .toast{position:fixed;left:50%;bottom:max(24px,env(safe-area-inset-bottom));transform:translate(-50%,16px);background:var(--ink);color:var(--bg);padding:12px 20px;border-radius:12px;font-weight:600;font-size:14.5px;opacity:0;pointer-events:none;transition:opacity .25s,transform .25s;z-index:90;max-width:calc(100vw - 32px)}
 .toast.on{opacity:1;transform:translate(-50%,0)}
+
+/* klepet */
+#chat{display:none;position:fixed;left:0;top:var(--hh,66px);bottom:0;width:316px;z-index:15;background:var(--raise);border-right:1px solid var(--line);flex-direction:column}
+#chat.on{display:flex}
+.ch-h{display:flex;align-items:center;gap:8px;padding:14px 16px;border-bottom:1px solid var(--line)}
+.ch-h b{font:700 17px var(--disp);letter-spacing:-.01em}.ch-h span.ch-s{flex:1;color:var(--mut);font-size:13px}
+#chx{display:none}
+.ch-l{flex:1;overflow:auto;padding:14px 14px 6px;display:flex;flex-direction:column;gap:10px;overscroll-behavior:contain}
+.ch-l .none{padding:30px 6px}
+.cm{max-width:92%;align-self:flex-start;background:var(--bg);border:1px solid var(--line);border-radius:14px 14px 14px 4px;padding:8px 12px}
+.cm.me{align-self:flex-end;background:color-mix(in srgb,var(--acc) 20%,var(--raise));border-radius:14px 14px 4px 14px}
+.cm .mh{display:flex;gap:8px;align-items:baseline;font-size:12.5px;color:var(--mut)}
+.cm .mh b{color:var(--ink);font-weight:600;font-size:13px}
+.cm .mt{margin:2px 0 0;white-space:pre-wrap;overflow-wrap:anywhere;font-size:14.5px;line-height:1.4}
+.cm .md{margin-left:auto;border:0;background:none;color:var(--mut);cursor:pointer;padding:0 2px;font-size:12.5px;font-family:inherit}
+.cm .md:hover{color:var(--danger)}
+.ch-f{display:flex;gap:8px;padding:12px;border-top:1px solid var(--line);align-items:flex-end}
+.ch-f textarea{flex:1;resize:none;max-height:120px;min-height:42px;padding:10px 12px;border-radius:12px;border:1px solid var(--line);background:var(--bg);color:var(--ink);font:inherit;font-size:14.5px;line-height:1.35}
+.ch-f textarea:focus{outline:0;border-color:var(--acc);box-shadow:0 0 0 4px var(--acc-soft)}
+#chb{display:none}
+@media (min-width:1000px){.shell{margin-left:316px;margin-right:auto;max-width:1100px}}
+@media (max-width:999px){
+  #chb{display:inline-flex}
+  #chat{width:100%;border-right:0;transform:translateY(100%);visibility:hidden;transition:transform .25s,visibility .25s;z-index:60;top:0}
+  #chat.open{transform:none;visibility:visible}
+  #chx{display:inline-flex}
+  .ch-h{padding-top:max(14px,env(safe-area-inset-top))}
+}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 </style>
 </head>
@@ -247,6 +275,7 @@ button,input,select{font:inherit;color:inherit}
   <header class="top"><div class="in">
     <button class="brand" id="brand" aria-label="Domov"><span class="mark" data-ico="shield" data-sz="20"></span>Arhiv gradiv</button>
     <div class="who"><span class="av" id="av"></span><span id="whoName"></span></div>
+    <button class="b sm has-lbl" id="chb" data-ico="chat"><span class="lbl">Klepet</span></button>
     <button class="b sm has-lbl hide" id="admb" data-ico="gear"><span class="lbl">Upravljanje</span><span class="pill hide" id="pend">0</span></button>
     <button class="b sm sq ghost" id="theme" data-ico="theme" aria-label="Zamenjaj temo"></button>
     <button class="b sm has-lbl ghost" id="logout" data-ico="out"><span class="lbl">Odjava</span></button>
@@ -299,6 +328,11 @@ button,input,select{font:inherit;color:inherit}
   </div>
 </div></div>
 
+<aside id="chat" aria-label="Klepet">
+  <div class="ch-h"><b>Klepet</b><span class="ch-s">Vprašanja sošolcem</span><button class="b sm sq ghost" id="chx" data-ico="x" aria-label="Zapri klepet"></button></div>
+  <div class="ch-l" id="cl" role="log" aria-live="polite"></div>
+  <form class="ch-f" id="cf"><textarea id="ci" rows="1" maxlength="500" placeholder="Napiši vprašanje ali odgovor" aria-label="Sporočilo"></textarea><button class="b pri sq" id="cs" type="submit" data-ico="send" aria-label="Pošlji"></button></form>
+</aside>
 <div id="toast" class="toast" role="status"></div>
 
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.58.0/dist/umd/supabase.min.js"></script>
@@ -317,6 +351,7 @@ var ICONS={
   gear:'<circle cx="12" cy="12" r="3"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M4.9 4.9 7 7M17 17l2.1 2.1M4.9 19.1 7 17M17 7l2.1-2.1"/>',
   out:'<path d="M9 4H5a1 1 0 0 0-1 1v14a1 1 0 0 0 1 1h4M16 8l4 4-4 4M20 12H9"/>',
   shield:'<path d="M12 3 4.5 6v5.5c0 4.4 3.1 8.1 7.5 9.5 4.4-1.4 7.5-5.1 7.5-9.5V6L12 3Z"/><path d="m9 12 2.2 2.2L15.5 10"/>',
+  send:'<path d="M22 2 11 13M22 2l-7 20-4-9-9-4 20-7Z"/>',chat:'<path d="M21 12a8 8 0 0 1-11.6 7.1L4 20l1-4.6A8 8 0 1 1 21 12Z"/>',
   check:'<path d="m5 12 5 5 9-10"/>'};
 function ico(name,sz){var s=mk("span",null,"ic");sz=sz||18;
   s.innerHTML='<svg viewBox="0 0 24 24" width="'+sz+'" height="'+sz+'" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">'+ICONS[name]+'</svg>';return s}
@@ -376,7 +411,7 @@ async function go(){
   $("pw").value="";boot();
 }
 $("go").onclick=go;$("pw").onkeydown=function(e){if(e.key==="Enter")go()};
-async function out(){clearInterval(poll);await sb.auth.signOut();me=null;location.hash="";tab(false);showAuth("form")}
+async function out(){clearInterval(poll);stopChat();await sb.auth.signOut();me=null;location.hash="";tab(false);showAuth("form")}
 $("logout").onclick=out;$("lo2").onclick=out;$("chk").onclick=function(){boot(true)};
 
 async function boot(manual){
@@ -395,7 +430,7 @@ async function boot(manual){
   $("av").textContent=me.name.split(/\s+/).filter(Boolean).slice(0,2).map(function(x){return x[0]}).join("").toUpperCase();
   $("admb").classList.toggle("hide",!me.admin);
   if(me.admin)pending();
-  render();
+  render();startChat();
 }
 
 /* domov */
@@ -426,7 +461,7 @@ $("q").oninput=render;
 $("brand").onclick=function(){scrollTo(0,0)};
 addEventListener("keydown",function(e){
   if(e.key==="/"&&!$("app").classList.contains("hide")&&!/INPUT|SELECT|TEXTAREA/.test(document.activeElement.tagName)&&$("adm").classList.contains("hide")){e.preventDefault();$("q").focus()}
-  if(e.key==="Escape")$("adm").classList.add("hide")});
+  if(e.key==="Escape"){$("adm").classList.add("hide");$("chat").classList.remove("open")}});
 
 /* upravljanje */
 function bt(label,cls,icon,fn,aria){var b=mk("button",null,"b "+(cls||""));if(icon)b.appendChild(ico(icon,16));if(label)b.appendChild(mk("span",label));if(aria)b.setAttribute("aria-label",aria);b.onclick=fn;return b}
@@ -464,6 +499,44 @@ function fillLinks(){
       if(v)LINKS[g.k]=v;else delete LINKS[g.k];toast("Shranjeno.");render()}));
     el.appendChild(row)});
 }
+
+/* klepet */
+var CH={sig:"",chan:null,timer:null,open:false};
+function hh(){var t=document.querySelector(".top");if(t)document.documentElement.style.setProperty("--hh",t.offsetHeight+"px")}
+addEventListener("resize",hh);
+function ctime(ms){var d=new Date(ms),n=new Date(),t=d.toLocaleTimeString("sl-SI",{hour:"2-digit",minute:"2-digit"});
+  return d.toDateString()===n.toDateString()?t:d.toLocaleDateString("sl-SI",{day:"numeric",month:"short"})+", "+t}
+async function loadChat(){
+  var r=await sb.from("messages").select("*").order("created_at",{ascending:false}).limit(100),el=$("cl");
+  if(r.error){if(!CH.sig){el.textContent="";el.appendChild(mk("div","Klepet še ni nastavljen. Lastnik mora v Supabase zagnati datoteko chat.sql.","none"));CH.sig="err"}return}
+  var L=(r.data||[]).slice().reverse(),sig=L.map(function(m){return m.id}).join(",");
+  if(sig===CH.sig)return;CH.sig=sig;
+  var atEnd=el.scrollHeight-el.scrollTop-el.clientHeight<80||el.children.length===0;el.textContent="";
+  if(!L.length)el.appendChild(mk("div","Še ni sporočil. Postavi prvo vprašanje.","none"));
+  L.forEach(function(m){
+    var mine=m.user_id===me.id,b=mk("div",null,"cm"+(mine?" me":"")),h=mk("div",null,"mh");
+    h.appendChild(mk("b",mine?"Ti":m.name||"Neznan"));h.appendChild(mk("span",ctime(m.created_at)));
+    if(mine||me.admin){var d=mk("button","Izbriši","md");d.setAttribute("aria-label","Izbriši sporočilo");d.onclick=async function(){if(!confirm("Izbrišem sporočilo?"))return;var q=await sb.from("messages").delete().eq("id",m.id);if(q.error)toast("Brisanje ni uspelo.");else loadChat()};h.appendChild(d)}
+    b.appendChild(h);b.appendChild(mk("p",m.body,"mt"));el.appendChild(b)});
+  if(atEnd)el.scrollTop=el.scrollHeight;
+}
+function startChat(){
+  stopChat();$("chat").classList.add("on");hh();loadChat();
+  CH.timer=setInterval(function(){if(!document.hidden)loadChat()},10000);
+  try{CH.chan=sb.channel("msgs").on("postgres_changes",{event:"*",schema:"public",table:"messages"},function(){loadChat()}).subscribe()}catch(e){}
+}
+function stopChat(){$("chat").classList.remove("on","open");clearInterval(CH.timer);if(CH.chan){try{sb.removeChannel(CH.chan)}catch(e){}CH.chan=null}CH.sig="";$("cl").textContent=""}
+async function sendChat(e){
+  e.preventDefault();var v=$("ci").value.trim();if(!v)return;$("cs").disabled=true;
+  var q=await sb.from("messages").insert({body:v});$("cs").disabled=false;
+  if(q.error)return toast("Sporočila ni mogoče poslati.");
+  $("ci").value="";$("ci").style.height="";CH.sig="";await loadChat();$("cl").scrollTop=$("cl").scrollHeight;
+}
+$("cf").onsubmit=sendChat;
+$("ci").onkeydown=function(e){if(e.key==="Enter"&&!e.shiftKey){e.preventDefault();$("cf").requestSubmit()}};
+$("ci").oninput=function(){this.style.height="auto";this.style.height=Math.min(this.scrollHeight,120)+"px"};
+$("chb").onclick=function(){$("chat").classList.add("open");$("ci").focus();var l=$("cl");l.scrollTop=l.scrollHeight};
+$("chx").onclick=function(){$("chat").classList.remove("open")};
 if(!window.supabase){showAuth("form","Ni povezave s storitvijo. Preveri internet.");$("go").disabled=true}
 else{sb=supabase.createClient(SUPABASE_URL,SUPABASE_KEY);boot()}
 </script>
