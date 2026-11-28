@@ -343,7 +343,7 @@ button,input,select{font:inherit;color:inherit}
       <div class="tools">
         <label class="search"><span class="ic" data-ico="search"></span><input id="q" type="search" placeholder="Poišči predmet" aria-label="Poišči predmet" autocomplete="off"><kbd>/</kbd></label>
       </div>
-      <div class="filters"><div class="seg" id="fy" role="group" aria-label="Letnik"></div><div class="seg" id="ft" role="group" aria-label="Vrsta gradiva"></div></div>
+      <div class="filters hide"><div class="seg" id="fy" role="group" aria-label="Letnik"></div><div class="seg" id="ft" role="group" aria-label="Vrsta gradiva"></div></div>
       <p class="count" id="count"></p>
       <div class="shelf" id="grid"></div>
     </section>
@@ -456,25 +456,15 @@ var SUPABASE_URL="https://azbttrpklydxhfvjbpyc.supabase.co";
 var SUPABASE_KEY="sb_publishable_-5sVUYfiJjmGtxzytZV89g_6iNK3UtW";
 var DOM="@arhiv-gradiv.si",sb=null,LINKS={};
 var GRADIVA=[
-  {n:"Etika in človekove pravice",y:"1. letnik",t:"Izpiti",i:"🤝",h:200},
-  {n:"Etika in človekove pravice",y:"1. letnik",t:"Zapiski",i:"🤝",h:200},
-  {n:"Policija v družbi (PDR)",y:"1. letnik",t:"Izpiti",i:"🏛️",h:265},
-  {n:"Policija v družbi (PDR)",y:"1. letnik",t:"Zapiski",i:"🏛️",h:265},
-  {n:"Policijska pooblastila s praktičnim postopkom 1",y:"1. letnik",t:"Izpiti",i:"🚔",h:340},
-  {n:"Policijska pooblastila s praktičnim postopkom 1",y:"1. letnik",t:"Zapiski",i:"🚔",h:340},
-  {n:"Policijska taktika in oborožitev 1",y:"1. letnik",t:"Izpiti",i:"🛡️",h:30},
-  {n:"Policijska taktika in oborožitev 1",y:"1. letnik",t:"Zapiski",i:"🛡️",h:30},
-  {n:"Policijska uporaba borilnih veščin in psihofizična priprava 1",y:"1. letnik",t:"Izpiti",i:"🥋",h:190},
-  {n:"Policijska uporaba borilnih veščin in psihofizična priprava 1",y:"1. letnik",t:"Zapiski",i:"🥋",h:190},
-  {n:"Postopek o prekrških",y:"1. letnik",t:"Izpiti",i:"📜",h:150},
-  {n:"Postopek o prekrških",y:"1. letnik",t:"Zapiski",i:"📜",h:150},
-  {n:"Psihologija in komunikacija",y:"1. letnik",t:"Izpiti",i:"💬",h:300},
-  {n:"Psihologija in komunikacija",y:"1. letnik",t:"Zapiski",i:"💬",h:300},
-  {n:"Uvod v pravo",y:"1. letnik",t:"Izpiti",i:"⚖️",h:225},
-  {n:"Uvod v pravo",y:"1. letnik",t:"Zapiski",i:"⚖️",h:225},
-  {n:"Varovanje podatkov in informacijska tehnologija",y:"1. letnik",t:"Izpiti",i:"💻",h:170},
-  {n:"Varovanje podatkov in informacijska tehnologija",y:"1. letnik",t:"Zapiski",i:"💻",h:170},
-  {n:"Ostala gradiva",y:"Vsi letniki",t:"Gradiva",i:"📁",h:250}
+  {n:"Etika in človekove pravice",y:"1. letnik",t:"Izpiti in zapiski",i:"🤝",h:200},
+  {n:"Policija v družbi (PDR)",y:"1. letnik",t:"Izpiti in zapiski",i:"🏛️",h:265},
+  {n:"Policijska pooblastila s praktičnim postopkom 1",y:"1. letnik",t:"Izpiti in zapiski",i:"🚔",h:340},
+  {n:"Policijska taktika in oborožitev 1",y:"1. letnik",t:"Izpiti in zapiski",i:"🛡️",h:30},
+  {n:"Policijska uporaba borilnih veščin in psihofizična priprava 1",y:"1. letnik",t:"Izpiti in zapiski",i:"🥋",h:190},
+  {n:"Postopek o prekrških",y:"1. letnik",t:"Izpiti in zapiski",i:"📜",h:150},
+  {n:"Psihologija in komunikacija",y:"1. letnik",t:"Izpiti in zapiski",i:"💬",h:300},
+  {n:"Uvod v pravo",y:"1. letnik",t:"Izpiti in zapiski",i:"⚖️",h:225},
+  {n:"Varovanje podatkov in informacijska tehnologija",y:"1. letnik",t:"Izpiti in zapiski",i:"💻",h:170}
 ];
 GRADIVA.forEach(function(g){g.k=g.n+" | "+g.t});
 var FOLD=GRADIVA;
