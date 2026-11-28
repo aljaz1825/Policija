@@ -5,6 +5,12 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="color-scheme" content="light dark">
 <title>Arhiv gradiv</title>
+<meta name="theme-color" content="#0d1a2f">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Arhiv">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="icon-180.png">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%23f2b52a'/%3E%3Cpath d='M16 7 9 10v6c0 4 3 7 7 8 4-1 7-4 7-8v-6l-7-3Z' fill='none' stroke='%231b1400' stroke-width='2' stroke-linejoin='round'/%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -205,7 +211,39 @@ button,input,select{font:inherit;color:inherit}
 .toast{position:fixed;left:50%;bottom:max(24px,env(safe-area-inset-bottom));transform:translate(-50%,16px);background:var(--ink);color:var(--bg);padding:12px 20px;border-radius:12px;font-weight:600;font-size:14.5px;opacity:0;pointer-events:none;transition:opacity .25s,transform .25s;z-index:90;max-width:calc(100vw - 32px)}
 .toast.on{opacity:1;transform:translate(-50%,0)}
 
-/* klepet */
+
+/* zavihki, roki, urnik */
+.views{margin:0 0 26px}
+.bar2{display:flex;gap:12px;align-items:center;justify-content:space-between;flex-wrap:wrap;margin:0 0 22px}
+.view h1.t{font:700 clamp(34px,5vw,56px)/1 var(--disp);letter-spacing:-.035em;margin:0 0 10px}
+.view .lead{margin:0 0 26px;color:var(--mut);font-size:17px;max-width:52ch}
+.soon{display:flex;gap:10px;flex-wrap:wrap;margin:-6px 0 24px}
+.soon button{display:flex;gap:10px;align-items:center;padding:9px 14px 9px 10px;border-radius:14px;border:1px solid var(--line);background:var(--raise);color:var(--ink);font:inherit;cursor:pointer;text-align:left}
+.soon button:hover{border-color:var(--acc)}
+.soon b{display:block;font-size:14px;font-weight:600}.soon small{color:var(--mut);font-size:12.5px}
+.dt{flex:none;width:52px;height:56px;border-radius:12px;background:var(--bg);border:1px solid var(--line);display:flex;flex-direction:column;align-items:center;justify-content:center;line-height:1}
+.dt b{font:700 22px var(--disp);letter-spacing:-.02em}.dt span{font-size:11.5px;color:var(--mut);margin-top:3px;font-weight:600}
+.dt.hot{background:color-mix(in srgb,var(--acc) 26%,var(--raise));border-color:var(--acc)}
+.mon{font:700 15px var(--body);color:var(--mut);margin:26px 0 8px}
+.ex{display:flex;gap:14px;align-items:center;padding:14px;border:1px solid var(--line);border-radius:16px;background:var(--raise);margin-bottom:10px}
+.ex .em{flex:1;min-width:0}.ex .em b{display:block;font-size:16px;font-weight:600}
+.ex .em span{display:block;color:var(--mut);font-size:13.5px;margin-top:2px;overflow-wrap:anywhere}
+.ex .in2{flex:none;font-size:13px;font-weight:600;color:var(--mut)}
+.ex.past{opacity:.65}
+.tg{display:inline-block!important;padding:1px 8px;border-radius:99px;border:1px solid var(--line);font-size:12px!important;font-weight:600;margin-right:6px;color:var(--mut)}
+.pastbtn{margin-top:18px}
+.wd{display:grid;grid-template-columns:92px 1fr;gap:14px;padding:16px 0;border-top:1px solid var(--line)}
+.wd:first-child{border-top:0}
+.wd h3{margin:0;font:700 18px var(--disp);letter-spacing:-.02em}
+.wd.today h3::after{content:"danes";display:inline-block;margin-left:8px;padding:1px 8px;border-radius:99px;background:var(--acc);color:#1b1400;font:700 11px var(--body);letter-spacing:0;vertical-align:3px}
+.sl{display:flex;flex-wrap:wrap;gap:10px}
+.sc{display:flex;gap:12px;align-items:flex-start;padding:11px 14px;border-radius:14px;border:1px solid var(--line);background:var(--raise);min-width:200px;flex:1 1 210px;max-width:340px}
+.sc time{font:700 14px var(--body);white-space:nowrap}.sc b{display:block;font-weight:600}.sc span{display:block;color:var(--mut);font-size:13px;margin-top:1px}
+.sc .x{margin-left:auto;border:0;background:none;color:var(--mut);cursor:pointer;font:inherit;font-size:12.5px;padding:0}.sc .x:hover{color:var(--danger)}
+.none2{color:var(--mut);font-size:14px;padding:8px 0}
+.ch-h select{flex:1;min-width:0;height:34px;border-radius:10px;border:1px solid var(--line);background:var(--bg);color:var(--ink);font:600 13.5px var(--body);padding:0 8px}
+@media (max-width:640px){.wd{grid-template-columns:1fr;gap:8px}.ex{flex-wrap:wrap}}
+/* klepet css */
 #chat{display:none;position:fixed;left:0;top:var(--hh,66px);bottom:0;width:316px;z-index:15;background:var(--raise);border-right:1px solid var(--line);flex-direction:column}
 #chat.on{display:flex}
 .ch-h{display:flex;align-items:center;gap:8px;padding:14px 16px;border-bottom:1px solid var(--line)}
@@ -275,6 +313,7 @@ button,input,select{font:inherit;color:inherit}
   <header class="top"><div class="in">
     <button class="brand" id="brand" aria-label="Domov"><span class="mark" data-ico="shield" data-sz="20"></span>Arhiv gradiv</button>
     <div class="who"><span class="av" id="av"></span><span id="whoName"></span></div>
+    <button class="b sm has-lbl hide" id="ib" data-ico="download"><span class="lbl">Namesti</span></button>
     <button class="b sm has-lbl" id="chb" data-ico="chat"><span class="lbl">Klepet</span></button>
     <button class="b sm has-lbl hide" id="admb" data-ico="gear"><span class="lbl">Upravljanje</span><span class="pill hide" id="pend">0</span></button>
     <button class="b sm sq ghost" id="theme" data-ico="theme" aria-label="Zamenjaj temo"></button>
@@ -282,11 +321,25 @@ button,input,select{font:inherit;color:inherit}
   </div></header>
 
   <main class="shell">
+    <div class="seg views" id="views" role="group" aria-label="Razdelek"><button data-v="gradiva" aria-pressed="true">Gradiva</button><button data-v="roki" aria-pressed="false">Roki</button><button data-v="urnik" aria-pressed="false">Urnik</button></div>
+    <section id="v-roki" class="view hide">
+      <h1 class="t">Izpitni roki</h1>
+      <p class="lead">Skupen koledar za vse. Ko izveš za rok, ga dodaj, da ga vidijo tudi drugi.</p>
+      <div class="bar2"><div class="seg" id="rf" role="group" aria-label="Letnik"></div><button class="b pri" id="radd" data-ico="plus">Dodaj rok</button></div>
+      <div id="rlist"></div>
+    </section>
+    <section id="v-urnik" class="view hide">
+      <h1 class="t">Urnik predavanj</h1>
+      <p class="lead">Tedenski pregled. Termine ureja administrator.</p>
+      <div class="bar2"><div class="seg" id="uy" role="group" aria-label="Letnik"></div><button class="b pri hide" id="uadd" data-ico="plus">Dodaj termin</button></div>
+      <div id="wk"></div>
+    </section>
     <section id="home">
       <div class="intro">
         <h1>Gradiva prejšnjih letnikov</h1>
         <p>Izberi predmet in odpri mapo z izpiti ali zapiski.</p>
       </div>
+      <div class="soon hide" id="soon"></div>
       <div class="tools">
         <label class="search"><span class="ic" data-ico="search"></span><input id="q" type="search" placeholder="Poišči predmet" aria-label="Poišči predmet" autocomplete="off"><kbd>/</kbd></label>
       </div>
@@ -328,8 +381,39 @@ button,input,select{font:inherit;color:inherit}
   </div>
 </div></div>
 
+<div id="exd" class="ov hide" role="dialog" aria-modal="true" aria-labelledby="ext"><div class="dlg" style="width:min(520px,100%)">
+  <div class="dh"><h2 id="ext">Nov rok</h2><button class="b sm sq ghost" id="exx" data-ico="x" aria-label="Zapri"></button></div>
+  <div class="db">
+    <div class="field"><label for="es">Predmet</label><select id="es"></select></div>
+    <div class="field"><label for="ek">Vrsta</label><select id="ek"><option>Izpit</option><option>Kolokvij</option><option>Zagovor</option><option>Drugo</option></select></div>
+    <div class="field"><label for="ey">Letnik</label><select id="ey"><option>Vsi letniki</option><option>1. letnik</option><option>2. letnik</option></select></div>
+    <div class="field"><label for="ed">Datum</label><input id="ed" type="date"></div>
+    <div class="field"><label for="et">Ura (neobvezno)</label><input id="et" type="time"></div>
+    <div class="field"><label for="ep">Prostor (neobvezno)</label><input id="ep" maxlength="80"></div>
+    <div class="field"><label for="en">Opomba (neobvezno)</label><input id="en" maxlength="200"></div>
+    <button class="b pri wide" id="exs">Shrani rok</button>
+  </div>
+</div></div>
+<div id="scd" class="ov hide" role="dialog" aria-modal="true" aria-labelledby="sct"><div class="dlg" style="width:min(520px,100%)">
+  <div class="dh"><h2 id="sct">Nov termin</h2><button class="b sm sq ghost" id="scx" data-ico="x" aria-label="Zapri"></button></div>
+  <div class="db">
+    <div class="field"><label for="sd">Dan</label><select id="sd"><option value="1">Ponedeljek</option><option value="2">Torek</option><option value="3">Sreda</option><option value="4">Četrtek</option><option value="5">Petek</option><option value="6">Sobota</option></select></div>
+    <div class="field"><label for="sy">Letnik</label><select id="sy"><option>1. letnik</option><option>2. letnik</option></select></div>
+    <div class="field"><label for="sa">Od</label><input id="sa" type="time" value="08:00"></div>
+    <div class="field"><label for="sb2">Do</label><input id="sb2" type="time" value="09:30"></div>
+    <div class="field"><label for="ss">Predmet</label><select id="ss"></select></div>
+    <div class="field"><label for="sr">Prostor (neobvezno)</label><input id="sr" maxlength="60"></div>
+    <div class="field"><label for="sn">Opomba (neobvezno)</label><input id="sn" maxlength="120"></div>
+    <button class="b pri wide" id="scs">Shrani termin</button>
+  </div>
+</div></div>
+<div id="inst" class="ov hide" role="dialog" aria-modal="true" aria-labelledby="int"><div class="dlg" style="width:min(460px,100%)">
+  <div class="dh"><h2 id="int">Namesti na telefon</h2><button class="b sm sq ghost" id="inx" data-ico="x" aria-label="Zapri"></button></div>
+  <div class="db"><p style="margin-top:0">V brskalniku Safari odpri meni <b>Deli</b> (kvadrat s puščico), nato izberi <b>Dodaj na začetni zaslon</b>. Stran se odpre kot aplikacija.</p>
+  <p style="margin-bottom:0;color:var(--mut)">Na Androidu v Chromu: meni s tremi pikami, nato <b>Namesti aplikacijo</b> ali <b>Dodaj na začetni zaslon</b>.</p></div>
+</div></div>
 <aside id="chat" aria-label="Klepet">
-  <div class="ch-h"><b>Klepet</b><span class="ch-s">Vprašanja sošolcem</span><button class="b sm sq ghost" id="chx" data-ico="x" aria-label="Zapri klepet"></button></div>
+  <div class="ch-h"><b>Klepet</b><select id="cc" aria-label="Kanal"></select><button class="b sm sq ghost" id="chx" data-ico="x" aria-label="Zapri klepet"></button></div>
   <div class="ch-l" id="cl" role="log" aria-live="polite"></div>
   <form class="ch-f" id="cf"><textarea id="ci" rows="1" maxlength="500" placeholder="Napiši vprašanje ali odgovor" aria-label="Sporočilo"></textarea><button class="b pri sq" id="cs" type="submit" data-ico="send" aria-label="Pošlji"></button></form>
 </aside>
@@ -351,6 +435,7 @@ var ICONS={
   gear:'<circle cx="12" cy="12" r="3"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M4.9 4.9 7 7M17 17l2.1 2.1M4.9 19.1 7 17M17 7l2.1-2.1"/>',
   out:'<path d="M9 4H5a1 1 0 0 0-1 1v14a1 1 0 0 0 1 1h4M16 8l4 4-4 4M20 12H9"/>',
   shield:'<path d="M12 3 4.5 6v5.5c0 4.4 3.1 8.1 7.5 9.5 4.4-1.4 7.5-5.1 7.5-9.5V6L12 3Z"/><path d="m9 12 2.2 2.2L15.5 10"/>',
+  plus:'<path d="M12 5v14M5 12h14"/>',
   send:'<path d="M22 2 11 13M22 2l-7 20-4-9-9-4 20-7Z"/>',chat:'<path d="M21 12a8 8 0 0 1-11.6 7.1L4 20l1-4.6A8 8 0 1 1 21 12Z"/>',
   check:'<path d="m5 12 5 5 9-10"/>'};
 function ico(name,sz){var s=mk("span",null,"ic");sz=sz||18;
@@ -430,7 +515,7 @@ async function boot(manual){
   $("av").textContent=me.name.split(/\s+/).filter(Boolean).slice(0,2).map(function(x){return x[0]}).join("").toUpperCase();
   $("admb").classList.toggle("hide",!me.admin);
   if(me.admin)pending();
-  render();startChat();
+  render();startChat();loadExams();loadSched();setView(location.hash.slice(1));
 }
 
 /* domov */
@@ -461,7 +546,7 @@ $("q").oninput=render;
 $("brand").onclick=function(){scrollTo(0,0)};
 addEventListener("keydown",function(e){
   if(e.key==="/"&&!$("app").classList.contains("hide")&&!/INPUT|SELECT|TEXTAREA/.test(document.activeElement.tagName)&&$("adm").classList.contains("hide")){e.preventDefault();$("q").focus()}
-  if(e.key==="Escape"){$("adm").classList.add("hide");$("chat").classList.remove("open")}});
+  if(e.key==="Escape"){$("adm").classList.add("hide");$("chat").classList.remove("open");["exd","scd","inst"].forEach(closeDlg)}});
 
 /* upravljanje */
 function bt(label,cls,icon,fn,aria){var b=mk("button",null,"b "+(cls||""));if(icon)b.appendChild(ico(icon,16));if(label)b.appendChild(mk("span",label));if(aria)b.setAttribute("aria-label",aria);b.onclick=fn;return b}
@@ -500,19 +585,20 @@ function fillLinks(){
     el.appendChild(row)});
 }
 
-/* klepet */
-var CH={sig:"",chan:null,timer:null,open:false};
+/* klepet js */
+var CH={sig:"",chan:null,timer:null,open:false,ch:"splosno"};
+try{CH.ch=localStorage.getItem("ch")||"splosno"}catch(e){}
 function hh(){var t=document.querySelector(".top");if(t)document.documentElement.style.setProperty("--hh",t.offsetHeight+"px")}
 addEventListener("resize",hh);
 function ctime(ms){var d=new Date(ms),n=new Date(),t=d.toLocaleTimeString("sl-SI",{hour:"2-digit",minute:"2-digit"});
   return d.toDateString()===n.toDateString()?t:d.toLocaleDateString("sl-SI",{day:"numeric",month:"short"})+", "+t}
 async function loadChat(){
-  var r=await sb.from("messages").select("*").order("created_at",{ascending:false}).limit(100),el=$("cl");
+  var ch=CH.ch,r=await sb.from("messages").select("*").eq("channel",ch).order("created_at",{ascending:false}).limit(100),el=$("cl");if(ch!==CH.ch)return;
   if(r.error){if(!CH.sig){el.textContent="";el.appendChild(mk("div","Klepet še ni nastavljen. Lastnik mora v Supabase zagnati datoteko chat.sql.","none"));CH.sig="err"}return}
   var L=(r.data||[]).slice().reverse(),sig=L.map(function(m){return m.id}).join(",");
   if(sig===CH.sig)return;CH.sig=sig;
   var atEnd=el.scrollHeight-el.scrollTop-el.clientHeight<80||el.children.length===0;el.textContent="";
-  if(!L.length)el.appendChild(mk("div","Še ni sporočil. Postavi prvo vprašanje.","none"));
+  if(!L.length)el.appendChild(mk("div","V tem kanalu še ni sporočil. Postavi prvo vprašanje.","none"));
   L.forEach(function(m){
     var mine=m.user_id===me.id,b=mk("div",null,"cm"+(mine?" me":"")),h=mk("div",null,"mh");
     h.appendChild(mk("b",mine?"Ti":m.name||"Neznan"));h.appendChild(mk("span",ctime(m.created_at)));
@@ -520,15 +606,21 @@ async function loadChat(){
     b.appendChild(h);b.appendChild(mk("p",m.body,"mt"));el.appendChild(b)});
   if(atEnd)el.scrollTop=el.scrollHeight;
 }
+function fillChannels(){
+  var c=$("cc");c.textContent="";var o=mk("option","Splošno");o.value="splosno";c.appendChild(o);
+  SUBJ.forEach(function(n){var x=mk("option",n);x.value=n;c.appendChild(x)});
+  if(CH.ch!=="splosno"&&SUBJ.indexOf(CH.ch)<0)CH.ch="splosno";c.value=CH.ch;
+}
+$("cc").onchange=function(){CH.ch=this.value;try{localStorage.setItem("ch",CH.ch)}catch(e){}CH.sig="";$("cl").textContent="";loadChat()};
 function startChat(){
-  stopChat();$("chat").classList.add("on");hh();loadChat();
+  fillChannels();stopChat();$("chat").classList.add("on");hh();loadChat();
   CH.timer=setInterval(function(){if(!document.hidden)loadChat()},10000);
   try{CH.chan=sb.channel("msgs").on("postgres_changes",{event:"*",schema:"public",table:"messages"},function(){loadChat()}).subscribe()}catch(e){}
 }
 function stopChat(){$("chat").classList.remove("on","open");clearInterval(CH.timer);if(CH.chan){try{sb.removeChannel(CH.chan)}catch(e){}CH.chan=null}CH.sig="";$("cl").textContent=""}
 async function sendChat(e){
   e.preventDefault();var v=$("ci").value.trim();if(!v)return;$("cs").disabled=true;
-  var q=await sb.from("messages").insert({body:v});$("cs").disabled=false;
+  var q=await sb.from("messages").insert({body:v,channel:CH.ch});$("cs").disabled=false;
   if(q.error)return toast("Sporočila ni mogoče poslati.");
   $("ci").value="";$("ci").style.height="";CH.sig="";await loadChat();$("cl").scrollTop=$("cl").scrollHeight;
 }
@@ -537,6 +629,117 @@ $("ci").onkeydown=function(e){if(e.key==="Enter"&&!e.shiftKey){e.preventDefault(
 $("ci").oninput=function(){this.style.height="auto";this.style.height=Math.min(this.scrollHeight,120)+"px"};
 $("chb").onclick=function(){$("chat").classList.add("open");$("ci").focus();var l=$("cl");l.scrollTop=l.scrollHeight};
 $("chx").onclick=function(){$("chat").classList.remove("open")};
+
+/* zavihki */
+var SUBJ=[];GRADIVA.forEach(function(g){if(SUBJ.indexOf(g.n)<0)SUBJ.push(g.n)});
+var VIEW="gradiva",EXAMS=[],SCHED=[],rfy="Vsi",ufy="1. letnik",EXERR=false,SCERR=false,showPast=false;
+var MON=["jan","feb","mar","apr","maj","jun","jul","avg","sep","okt","nov","dec"],DAYS=["Ponedeljek","Torek","Sreda","Četrtek","Petek","Sobota"];
+function setView(v){
+  if(["gradiva","roki","urnik"].indexOf(v)<0)v="gradiva";VIEW=v;
+  document.querySelectorAll("[data-v]").forEach(function(b){b.setAttribute("aria-pressed",b.getAttribute("data-v")===v)});
+  $("home").classList.toggle("hide",v!=="gradiva");$("v-roki").classList.toggle("hide",v!=="roki");$("v-urnik").classList.toggle("hide",v!=="urnik");
+  if(v==="roki"){renderExams();loadExams()}if(v==="urnik"){renderSched();loadSched()}
+  scrollTo(0,0);
+}
+document.querySelectorAll("[data-v]").forEach(function(b){b.onclick=function(){var v=b.getAttribute("data-v");location.hash=v==="gradiva"?"":"#"+v;if(!location.hash)setView("gradiva")}});
+addEventListener("hashchange",function(){if(me&&(me.approved||me.admin))setView(location.hash.slice(1))});
+function fillSel(id){var e=$(id);e.textContent="";SUBJ.forEach(function(n){e.appendChild(mk("option",n))})}
+function openDlg(id){$(id).classList.remove("hide")}
+function closeDlg(id){$(id).classList.add("hide")}
+[["exx","exd"],["scx","scd"],["inx","inst"]].forEach(function(p){$(p[0]).onclick=function(){closeDlg(p[1])};$(p[1]).addEventListener("mousedown",function(e){if(e.target===$(p[1]))closeDlg(p[1])})});
+function ysegs(id,cur,set,opts){var el=$(id);el.textContent="";opts.forEach(function(v){var c=mk("button",v);c.setAttribute("aria-pressed",cur===v);c.onclick=function(){set(v)};el.appendChild(c)})}
+function setupMsg(el,t){el.textContent="";var e=mk("div",null,"empty");e.appendChild(mk("h3","Še ni nastavljeno"));e.appendChild(mk("p",t));el.appendChild(e)}
+
+/* izpitni roki */
+function dparse(d){var a=d.split("-");return new Date(+a[0],+a[1]-1,+a[2])}
+function today0(){var n=new Date();return new Date(n.getFullYear(),n.getMonth(),n.getDate())}
+function daysTo(d){return Math.round((dparse(d)-today0())/864e5)}
+function rel(n){return n===0?"danes":n===1?"jutri":n>1?"čez "+pl(n,["dan","dneva","dni","dni"]):"pred "+pl(-n,["dnevom","dnevoma","dnevi","dnevi"])}
+function dtBox(d,hot){var x=dparse(d),b=mk("div",null,"dt"+(hot?" hot":""));b.appendChild(mk("b",String(x.getDate())));b.appendChild(mk("span",MON[x.getMonth()]));return b}
+async function loadExams(){
+  var r=await sb.from("exams").select("*").order("day").order("tm");
+  if(r.error){EXERR=true;EXAMS=[]}else{EXERR=false;EXAMS=r.data||[]}
+  if(VIEW==="roki")renderExams();renderSoon();
+}
+function examRow(x){
+  var n=daysTo(x.day),row=mk("div",null,"ex"+(n<0?" past":"")),em=mk("div",null,"em");
+  row.appendChild(dtBox(x.day,n>=0&&n<=7));
+  em.appendChild(mk("b",x.subject));
+  var sub=mk("span");sub.appendChild(mk("span",x.kind,"tg"));
+  sub.appendChild(document.createTextNode([x.tm,x.place,x.year&&x.year!=="Vsi letniki"?x.year:""].filter(Boolean).join(", ")));em.appendChild(sub);
+  if(x.note)em.appendChild(mk("span",x.note));
+  em.appendChild(mk("span","Dodal/-a: "+(x.author||"neznan")));row.appendChild(em);
+  row.appendChild(mk("div",rel(n),"in2"));
+  if(x.created_by===me.id||me.admin){var d=bt("Izbriši","sm ghost dng has-lbl","trash",async function(){
+    if(!confirm("Izbrišem rok za "+x.subject+"?"))return;var q=await sb.from("exams").delete().eq("id",x.id);if(q.error)toast("Brisanje ni uspelo.");else{toast("Rok izbrisan.");loadExams()}},"Izbriši rok");d.lastChild.className="lbl";row.appendChild(d)}
+  return row;
+}
+function renderExams(){
+  ysegs("rf",rfy,function(v){rfy=v;renderExams()},["Vsi","1. letnik","2. letnik"]);
+  var el=$("rlist");if(EXERR)return setupMsg(el,"Lastnik mora v Supabase zagnati datoteko vse.sql.");
+  var L=EXAMS.filter(function(x){return rfy==="Vsi"||x.year==="Vsi letniki"||x.year===rfy});
+  var up=L.filter(function(x){return daysTo(x.day)>=0}),past=L.filter(function(x){return daysTo(x.day)<0}).reverse();
+  el.textContent="";
+  if(!up.length){var e=mk("div",null,"empty");e.appendChild(mk("h3","Ni prihajajočih rokov"));e.appendChild(mk("p","Ko izveš za izpit ali kolokvij, ga dodaj z gumbom zgoraj."));el.appendChild(e)}
+  var last="";up.forEach(function(x){var d=dparse(x.day),k=d.toLocaleDateString("sl-SI",{month:"long",year:"numeric"});if(k!==last){el.appendChild(mk("h3",k,"mon"));last=k}el.appendChild(examRow(x))});
+  if(past.length){var b=bt((showPast?"Skrij pretekle roke":"Pokaži pretekle roke")+" ("+past.length+")","pastbtn",null,function(){showPast=!showPast;renderExams()});el.appendChild(b);
+    if(showPast)past.forEach(function(x){el.appendChild(examRow(x))})}
+}
+function renderSoon(){
+  var el=$("soon");el.textContent="";
+  var L=EXAMS.filter(function(x){var n=daysTo(x.day);return n>=0&&n<=14}).slice(0,3);
+  el.classList.toggle("hide",!L.length);
+  L.forEach(function(x){var b=mk("button");b.appendChild(dtBox(x.day,true));var t=mk("div");t.appendChild(mk("b",x.subject));t.appendChild(mk("small",x.kind+", "+rel(daysTo(x.day))));b.appendChild(t);b.onclick=function(){location.hash="#roki"};el.appendChild(b)});
+}
+$("radd").onclick=function(){fillSel("es");$("ed").value="";$("et").value="";$("ep").value="";$("en").value="";openDlg("exd");$("ed").focus()};
+$("exs").onclick=async function(){
+  var d=$("ed").value;if(!d)return toast("Izberi datum.");
+  $("exs").disabled=true;
+  var q=await sb.from("exams").insert({subject:$("es").value,kind:$("ek").value,year:$("ey").value,day:d,tm:$("et").value||null,place:$("ep").value.trim()||null,note:$("en").value.trim()||null});
+  $("exs").disabled=false;if(q.error)return toast("Roka ni mogoče shraniti.");
+  closeDlg("exd");toast("Rok dodan.");loadExams();
+};
+
+/* urnik */
+async function loadSched(){
+  var r=await sb.from("schedule").select("*").order("starts");
+  if(r.error){SCERR=true;SCHED=[]}else{SCERR=false;SCHED=r.data||[]}
+  if(VIEW==="urnik")renderSched();
+}
+function renderSched(){
+  ysegs("uy",ufy,function(v){ufy=v;renderSched()},["1. letnik","2. letnik"]);
+  $("uadd").classList.toggle("hide",!me.admin);
+  var el=$("wk");if(SCERR)return setupMsg(el,"Lastnik mora v Supabase zagnati datoteko vse.sql.");
+  el.textContent="";var L=SCHED.filter(function(x){return x.year===ufy}),td=(new Date().getDay()+6)%7+1;
+  if(!L.length){var e=mk("div",null,"empty");e.appendChild(mk("h3","Urnik še ni vnesen"));e.appendChild(mk("p",me.admin?"Dodaj prvi termin z gumbom zgoraj.":"Administrator ga bo dodal."));el.appendChild(e);return}
+  for(var d=1;d<=6;d++){
+    var day=L.filter(function(x){return x.wd===d});if(d===6&&!day.length)continue;
+    var row=mk("div",null,"wd"+(d===td?" today":""));row.appendChild(mk("h3",DAYS[d-1]));
+    var sl=mk("div",null,"sl");
+    if(!day.length)sl.appendChild(mk("div","Ni predavanj","none2"));
+    day.forEach(function(x){
+      var c=mk("div",null,"sc");c.appendChild(mk("time",x.starts+" do "+x.ends));var t=mk("div");t.appendChild(mk("b",x.subject));
+      if(x.room)t.appendChild(mk("span",x.room));if(x.note)t.appendChild(mk("span",x.note));c.appendChild(t);
+      if(me.admin){var b=mk("button","Izbriši","x");b.setAttribute("aria-label","Izbriši termin "+x.subject);b.onclick=async function(){if(!confirm("Izbrišem termin?"))return;var q=await sb.from("schedule").delete().eq("id",x.id);if(q.error)toast("Brisanje ni uspelo.");else loadSched()};c.appendChild(b)}
+      sl.appendChild(c)});
+    row.appendChild(sl);el.appendChild(row)}
+}
+$("uadd").onclick=function(){fillSel("ss");$("sy").value=ufy;$("sr").value="";$("sn").value="";openDlg("scd");$("sa").focus()};
+$("scs").onclick=async function(){
+  var a=$("sa").value,b=$("sb2").value;if(!a||!b)return toast("Vpiši uro začetka in konca.");if(b<=a)return toast("Konec mora biti po začetku.");
+  $("scs").disabled=true;
+  var q=await sb.from("schedule").insert({wd:+$("sd").value,year:$("sy").value,starts:a,ends:b,subject:$("ss").value,room:$("sr").value.trim()||null,note:$("sn").value.trim()||null});
+  $("scs").disabled=false;if(q.error)return toast("Termina ni mogoče shraniti.");
+  closeDlg("scd");toast("Termin dodan.");loadSched();
+};
+
+/* namestitev na telefon */
+var DEF=null,STANDALONE=matchMedia("(display-mode: standalone)").matches||navigator.standalone===true,IOS=/iphone|ipad|ipod/i.test(navigator.userAgent);
+addEventListener("beforeinstallprompt",function(e){e.preventDefault();DEF=e;if(!STANDALONE)$("ib").classList.remove("hide")});
+addEventListener("appinstalled",function(){DEF=null;$("ib").classList.add("hide")});
+if(IOS&&!STANDALONE)$("ib").classList.remove("hide");
+$("ib").onclick=async function(){if(DEF){DEF.prompt();try{await DEF.userChoice}catch(e){}DEF=null;$("ib").classList.add("hide")}else openDlg("inst")};
+if("serviceWorker" in navigator&&/^https?:/.test(location.protocol))navigator.serviceWorker.register("sw.js").catch(function(){});
 if(!window.supabase){showAuth("form","Ni povezave s storitvijo. Preveri internet.");$("go").disabled=true}
 else{sb=supabase.createClient(SUPABASE_URL,SUPABASE_KEY);boot()}
 </script>
