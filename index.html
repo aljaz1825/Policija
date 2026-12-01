@@ -213,7 +213,27 @@ button,input,select{font:inherit;color:inherit}
 
 
 /* zavihki, roki, urnik */
-.views{margin:0 0 26px}
+.views{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:10px;margin:0 0 30px}
+.views button{display:flex;align-items:center;gap:12px;min-width:0;padding:12px;border-radius:18px;border:1.5px solid var(--line);background:var(--raise);color:var(--ink);font:inherit;text-align:left;cursor:pointer;transition:border-color .15s,background .15s,transform .15s,box-shadow .15s}
+.views button:hover{border-color:color-mix(in srgb,var(--c) 55%,var(--line));transform:translateY(-1px)}
+.views .vi{flex:none;width:44px;height:44px;border-radius:13px;display:grid;place-items:center;background:color-mix(in srgb,var(--c) 15%,transparent);color:var(--c);transition:background .15s,color .15s}
+.views .vt{min-width:0}.views .vt b{display:block;font:700 16px var(--disp);letter-spacing:-.01em}
+.views .vt small{display:block;color:var(--mut);font-size:12.5px;line-height:1.3;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.views button[aria-pressed="true"]{border-color:var(--c);background:color-mix(in srgb,var(--c) 9%,var(--raise));box-shadow:0 8px 22px -14px var(--c)}
+.views button[aria-pressed="true"] .vi{background:var(--c);color:#fff}
+.views button:focus-visible{outline:3px solid color-mix(in srgb,var(--c) 45%,transparent);outline-offset:2px}
+@media (max-width:1240px) and (min-width:701px){.views .vt small{display:none}.views button{padding:10px}.views .vi{width:38px;height:38px}}
+@media (max-width:700px){
+  .views{position:fixed;left:0;right:0;bottom:0;z-index:40;margin:0;gap:0;padding:6px 6px max(6px,env(safe-area-inset-bottom));background:color-mix(in srgb,var(--raise) 94%,transparent);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);border-top:1px solid var(--line);box-shadow:0 -8px 24px -18px rgba(0,0,0,.5)}
+  .views button{flex-direction:column;gap:3px;padding:5px 2px;border:0;background:none;border-radius:12px;text-align:center;box-shadow:none!important}
+  .views button:hover{transform:none}
+  .views .vi{width:46px;height:30px;border-radius:99px;background:none}
+  .views .vt small{display:none}.views .vt b{font:600 11.5px var(--body);letter-spacing:0;color:var(--mut)}
+  .views button[aria-pressed="true"]{background:none}
+  .views button[aria-pressed="true"] .vt b{color:var(--ink)}
+  .shell{padding-bottom:110px}
+  .toast{bottom:calc(84px + env(safe-area-inset-bottom))}
+}
 .bar2{display:flex;gap:12px;align-items:center;justify-content:space-between;flex-wrap:wrap;margin:0 0 22px}
 .view h1.t{font:700 clamp(34px,5vw,56px)/1 var(--disp);letter-spacing:-.035em;margin:0 0 10px}
 .view .lead{margin:0 0 26px;color:var(--mut);font-size:17px;max-width:52ch}
@@ -246,6 +266,32 @@ button,input,select{font:inherit;color:inherit}
 .none2{color:var(--mut);font-size:14px;padding:8px 0}
 .ch-h select{flex:1;min-width:0;height:34px;border-radius:10px;border:1px solid var(--line);background:var(--bg);color:var(--ink);font:600 13.5px var(--body);padding:0 8px}
 @media (max-width:640px){.wd{grid-template-columns:1fr;gap:8px}.ex{flex-wrap:wrap}}
+/* oblacila */
+.ob-hero{border:1px solid var(--line);border-radius:22px;background:var(--raise);padding:22px;margin:0 0 26px;box-shadow:var(--sh)}
+.ob-hero .ob-d{display:flex;gap:10px;align-items:baseline;flex-wrap:wrap;margin:0 0 16px}
+.ob-hero .ob-d b{font:700 24px var(--disp);letter-spacing:-.02em}.ob-hero .ob-d span{color:var(--mut);font-size:14px}
+.ob-w{display:grid;grid-template-columns:200px 1fr;gap:20px;align-items:center}
+.ob-fig{display:block;border-radius:18px;background:radial-gradient(circle at 50% 30%,#f4f7fb,#dfe6f0);padding:14px 10px}
+.ob-fig svg,.ob-pi svg{display:block;width:100%;height:100%}
+.ob-w .ob-fig{height:400px}
+.ob-g{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:10px}
+.ob-i{display:flex;gap:12px;align-items:center;padding:10px 12px;border-radius:14px;background:var(--bg);border:1px solid var(--line)}
+.ob-i .ob-pi{flex:none;width:64px;height:64px;border-radius:12px;background:#eef2f7;padding:6px;color:#1f2e4a}
+.ob-i small{display:block;color:var(--mut);font-size:12px;font-weight:600;text-transform:uppercase;letter-spacing:.04em}
+.ob-i b{display:block;font:700 16px var(--disp);letter-spacing:-.01em;margin-top:2px}
+.ob-i.chg{border-color:var(--acc);background:color-mix(in srgb,var(--acc) 14%,var(--bg))}
+.ob-i.chg small::after{content:" · nova";color:var(--acc)}
+.ob-n{margin:16px 0 0;color:var(--ink);font-size:15px}
+.ob-act{display:flex;gap:8px;flex-wrap:wrap;margin-top:16px}
+.ob-o{display:flex;flex-wrap:wrap;gap:8px}
+.ob-o button{display:flex;flex-direction:column;align-items:center;gap:4px;width:96px;padding:8px 6px 7px;border-radius:14px;border:2px solid var(--line);background:var(--bg);color:var(--ink);font:600 12.5px var(--body);cursor:pointer;line-height:1.15;text-align:center}
+.ob-o button .ob-pi{width:64px;height:58px;border-radius:10px;background:#eef2f7;padding:5px;color:#1f2e4a}
+.ob-o button[aria-pressed="true"]{border-color:var(--acc);background:color-mix(in srgb,var(--acc) 18%,var(--bg))}
+.ob-r{display:flex;gap:12px;align-items:center;padding:10px 14px;border:1px solid var(--line);border-radius:16px;background:var(--raise);margin-bottom:10px}
+.ob-r .ob-fig{flex:none;width:48px;height:96px;padding:4px 3px;border-radius:10px}
+.ob-r .em{flex:1;min-width:0;font-size:14px;color:var(--mut)}.ob-r .em b{display:block;color:var(--ink);font-size:15px}
+.soon .ob-fig{flex:none;width:44px;height:56px;padding:2px;border-radius:12px}
+@media (max-width:640px){.ob-w{grid-template-columns:118px 1fr;gap:12px}.ob-w .ob-fig{height:260px;padding:8px 4px}.ob-g{grid-template-columns:1fr}.ob-i{padding:6px 8px;gap:10px}.ob-i .ob-pi{width:44px;height:44px;padding:3px}.ob-i b{font-size:14.5px}.ob-hero{padding:16px}.ob-o button{width:84px}.ob-o button .ob-pi{width:56px;height:50px}}
 /* klepet css */
 #chat{display:none;position:fixed;left:0;top:var(--hh,66px);bottom:0;width:316px;z-index:15;background:var(--raise);border-right:1px solid var(--line);flex-direction:column}
 #chat.on{display:flex}
@@ -324,7 +370,7 @@ button,input,select{font:inherit;color:inherit}
   </div></header>
 
   <main class="shell">
-    <div class="seg views" id="views" role="group" aria-label="Razdelek"><button data-v="gradiva" aria-pressed="true">Gradiva</button><button data-v="roki" aria-pressed="false">Roki</button><button data-v="urnik" aria-pressed="false">Urnik</button><button data-v="predpisi" aria-pressed="false">Predpisi</button></div>
+    <nav class="views" id="views" aria-label="Razdelki"><button data-v="gradiva" aria-pressed="true" style="--c:#3b7ddd"><span class="vi" data-ico="book" data-sz="22"></span><span class="vt"><b>Gradiva</b><small>Izpiti, zapiski</small></span></button><button data-v="roki" aria-pressed="false" style="--c:#e05a3a"><span class="vi" data-ico="alarm" data-sz="22"></span><span class="vt"><b>Roki</b><small>Izpiti, kolokviji</small></span></button><button data-v="urnik" aria-pressed="false" style="--c:#1f9e8a"><span class="vi" data-ico="clock" data-sz="22"></span><span class="vt"><b>Urnik</b><small>Predavanja</small></span></button><button data-v="predpisi" aria-pressed="false" style="--c:#7a5cc4"><span class="vi" data-ico="scale" data-sz="22"></span><span class="vt"><b>Predpisi</b><small>Zakoni, kodeksi</small></span></button><button data-v="oblacila" aria-pressed="false" style="--c:#d99a00"><span class="vi" data-ico="shirt" data-sz="22"></span><span class="vt"><b>Oblačila</b><small>Za jutri</small></span></button></nav>
     <section id="v-roki" class="view hide">
       <h1 class="t">Izpitni roki</h1>
       <p class="lead">Skupen koledar za vse. Ko izveš za rok, ga dodaj, da ga vidijo tudi drugi.</p>
@@ -337,6 +383,13 @@ button,input,select{font:inherit;color:inherit}
       <div class="bar2"><div class="seg" id="uy" role="group" aria-label="Letnik"></div><button class="b pri hide" id="uadd" data-ico="plus">Dodaj termin</button></div>
       <div class="wnav"><button class="b sm sq" id="wp" data-ico="prev" aria-label="Prejšnji teden"></button><b id="wl"></b><button class="b sm sq" id="wn" data-ico="next" aria-label="Naslednji teden"></button><button class="b sm ghost" id="wt">Ta teden</button></div>
       <div id="wk"></div>
+    </section>
+    <section id="v-oblacila" class="view hide">
+      <h1 class="t">Oblačila</h1>
+      <p class="lead">Kaj imaš naslednji dan oblečeno. Vnaša administrator.</p>
+      <div id="obhero"></div>
+      <div class="bar2"><b style="font-size:16px">Prihodnji dnevi</b><button class="b pri hide" id="oadd" data-ico="plus">Vnesi za drug dan</button></div>
+      <div id="olist"></div>
     </section>
     <section id="v-predpisi" class="view hide">
       <h1 class="t">Predpisi</h1>
@@ -429,6 +482,15 @@ button,input,select{font:inherit;color:inherit}
     <button class="b pri wide" id="lws">Shrani</button>
   </div>
 </div></div>
+<div id="obd" class="ov hide" role="dialog" aria-modal="true" aria-labelledby="obt"><div class="dlg" style="width:min(540px,100%)">
+  <div class="dh"><h2 id="obt">Oblačila</h2><button class="b sm sq ghost" id="obx" data-ico="x" aria-label="Zapri"></button></div>
+  <div class="db">
+    <div class="field"><label for="od">Za dan</label><input id="od" type="date"></div>
+    <div id="oopts"></div>
+    <div class="field"><label for="on">Opomba (neobvezno)</label><input id="on" maxlength="160" placeholder="npr. s seboj tudi športna oprema"></div>
+    <button class="b pri wide" id="obs">Shrani</button>
+  </div>
+</div></div>
 <div id="inst" class="ov hide" role="dialog" aria-modal="true" aria-labelledby="int"><div class="dlg" style="width:min(460px,100%)">
   <div class="dh"><h2 id="int">Namesti na telefon</h2><button class="b sm sq ghost" id="inx" data-ico="x" aria-label="Zapri"></button></div>
   <div class="db"><p style="margin-top:0">V brskalniku Safari odpri meni <b>Deli</b> (kvadrat s puščico), nato izberi <b>Dodaj na začetni zaslon</b>. Stran se odpre kot aplikacija.</p>
@@ -459,7 +521,12 @@ var ICONS={
   shield:'<path d="M12 3 4.5 6v5.5c0 4.4 3.1 8.1 7.5 9.5 4.4-1.4 7.5-5.1 7.5-9.5V6L12 3Z"/><path d="m9 12 2.2 2.2L15.5 10"/>',
   plus:'<path d="M12 5v14M5 12h14"/>',
   send:'<path d="M22 2 11 13M22 2l-7 20-4-9-9-4 20-7Z"/>',chat:'<path d="M21 12a8 8 0 0 1-11.6 7.1L4 20l1-4.6A8 8 0 1 1 21 12Z"/>',
-  check:'<path d="m5 12 5 5 9-10"/>'};
+  check:'<path d="m5 12 5 5 9-10"/>',
+  book:'<path d="M4 5.5A2.5 2.5 0 0 1 6.5 3H20v15H6.5A2.5 2.5 0 0 0 4 20.5v-15Z"/><path d="M4 20.5A2.5 2.5 0 0 0 6.5 23H20v-5M8 7h8M8 11h6"/>',
+  alarm:'<rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4M12 13v3M12 18.5v.01"/>',
+  clock:'<circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/>',
+  scale:'<path d="M12 3v18M7 21h10M5 7h14M5 7l-3 7a3 3 0 0 0 6 0L5 7ZM19 7l-3 7a3 3 0 0 0 6 0l-3-7Z"/>',
+  shirt:'<path d="M8 3 3 6l2 5 3-1v11h8V10l3 1 2-5-5-3a4 4 0 0 1-8 0Z"/>'};
 function ico(name,sz){var s=mk("span",null,"ic");sz=sz||18;
   s.innerHTML='<svg viewBox="0 0 24 24" width="'+sz+'" height="'+sz+'" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">'+ICONS[name]+'</svg>';return s}
 document.querySelectorAll("[data-ico]").forEach(function(el){el.insertBefore(ico(el.getAttribute("data-ico"),+el.getAttribute("data-sz")||18),el.firstChild)});
@@ -540,7 +607,7 @@ async function boot(manual){
   $("av").textContent=me.name.split(/\s+/).filter(Boolean).slice(0,2).map(function(x){return x[0]}).join("").toUpperCase();
   $("admb").classList.toggle("hide",!me.admin);
   if(me.admin)pending();
-  render();startChat();loadExams();loadSched();setView(location.hash.slice(1));
+  render();startChat();loadExams();loadSched();loadUni();setView(location.hash.slice(1));
 }
 
 /* domov */
@@ -660,10 +727,10 @@ var SUBJ=[];GRADIVA.forEach(function(g){if(SUBJ.indexOf(g.n)<0)SUBJ.push(g.n)});
 var VIEW="gradiva",EXAMS=[],SCHED=[],rfy="Vsi",ufy="1. letnik",EXERR=false,SCERR=false,showPast=false;
 var MON=["jan","feb","mar","apr","maj","jun","jul","avg","sep","okt","nov","dec"],DAYS=["Ponedeljek","Torek","Sreda","Četrtek","Petek","Sobota"];
 function setView(v){
-  if(["gradiva","roki","urnik","predpisi"].indexOf(v)<0)v="gradiva";VIEW=v;
+  if(["gradiva","roki","urnik","predpisi","oblacila"].indexOf(v)<0)v="gradiva";VIEW=v;
   document.querySelectorAll("[data-v]").forEach(function(b){b.setAttribute("aria-pressed",b.getAttribute("data-v")===v)});
-  $("home").classList.toggle("hide",v!=="gradiva");$("v-roki").classList.toggle("hide",v!=="roki");$("v-urnik").classList.toggle("hide",v!=="urnik");$("v-predpisi").classList.toggle("hide",v!=="predpisi");
-  if(v==="roki"){renderExams();loadExams()}if(v==="urnik"){renderSched();loadSched()}if(v==="predpisi"){renderLaws();loadLaws()}
+  $("home").classList.toggle("hide",v!=="gradiva");$("v-roki").classList.toggle("hide",v!=="roki");$("v-urnik").classList.toggle("hide",v!=="urnik");$("v-predpisi").classList.toggle("hide",v!=="predpisi");$("v-oblacila").classList.toggle("hide",v!=="oblacila");
+  if(v==="roki"){renderExams();loadExams()}if(v==="urnik"){renderSched();loadSched()}if(v==="predpisi"){renderLaws();loadLaws()}if(v==="oblacila"){renderUni();loadUni()}
   scrollTo(0,0);
 }
 document.querySelectorAll("[data-v]").forEach(function(b){b.onclick=function(){var v=b.getAttribute("data-v");location.hash=v==="gradiva"?"":"#"+v;if(!location.hash)setView("gradiva")}});
@@ -715,6 +782,7 @@ function renderSoon(){
   var L=EXAMS.filter(function(x){var n=daysTo(x.day);return n>=0&&n<=14}).slice(0,3);
   el.classList.toggle("hide",!L.length);
   L.forEach(function(x){var b=mk("button");b.appendChild(dtBox(x.day,true));var t=mk("div");t.appendChild(mk("b",x.subject));t.appendChild(mk("small",x.kind+", "+rel(daysTo(x.day))));b.appendChild(t);b.onclick=function(){location.hash="#roki"};el.appendChild(b)});
+  renderUniSoon();
 }
 $("radd").onclick=function(){fillSel("es");$("ed").value="";$("et").value="";$("ep").value="";$("en").value="";openDlg("exd");$("ed").focus()};
 $("exs").onclick=async function(){
@@ -812,6 +880,97 @@ $("lws").onclick=async function(){
   $("lws").disabled=true;var q=LAWID?await sb.from("laws").update(v).eq("id",LAWID):await sb.from("laws").insert(v);$("lws").disabled=false;
   if(q.error)return toast("Shranjevanje ni uspelo.");closeDlg("lwd");toast("Shranjeno.");loadLaws();
 };
+
+/* risbe oblacil */
+var SK="#e7b796",NV="#1f2e4a";
+var ART={
+ pants:'<path d="M66 204H134L137 378H105L100 252L95 378H63Z" fill="#26324a"/><path d="M100 214V252" stroke="#1a2335" stroke-width="2"/><rect x="66" y="262" width="20" height="30" rx="3" fill="#1c2638"/><rect x="114" y="262" width="20" height="30" rx="3" fill="#1c2638"/><path d="M66 268h20M114 268h20" stroke="#2f3d58" stroke-width="2"/><rect x="64" y="201" width="72" height="10" rx="2" fill="#10151f"/><rect x="94" y="202" width="12" height="8" rx="1.5" fill="#8a94a6"/>',
+ skin:'<path d="M61 92L46 100L40 208L55 210L67 122Z" fill="'+SK+'"/><path d="M139 92L154 100L160 208L145 210L133 122Z" fill="'+SK+'"/><circle cx="47" cy="219" r="9.5" fill="'+SK+'"/><circle cx="153" cy="219" r="9.5" fill="'+SK+'"/><rect x="91" y="70" width="18" height="20" fill="#d9a685"/>',
+ head:'<circle cx="100" cy="52" r="24" fill="'+SK+'"/><path d="M77 46C78 30 122 30 123 46C116 38 84 38 77 46Z" fill="#5a3f2c"/>',
+ shoe:{
+  "Letni":'<path d="M60 372h38v9c0 5-3 9-9 9H60c-5 0-7-4-5-8z" fill="#111722"/><path d="M140 372h-38v9c0 5 3 9 9 9h29c5 0 7-4 5-8z" fill="#111722"/><path d="M62 376h34M104 376h34" stroke="#3a4558" stroke-width="1.5"/>',
+  "Zimski":'<path d="M62 346h36v35c0 5-3 9-9 9H60c-5 0-7-4-5-8l7-8z" fill="#0f141d"/><path d="M138 346h-36v35c0 5 3 9 9 9h29c5 0 7-4 5-8l-7-8z" fill="#0f141d"/><rect x="61" y="344" width="38" height="7" rx="2" fill="#2b3444"/><rect x="101" y="344" width="38" height="7" rx="2" fill="#2b3444"/>',
+  "Terenski":'<path d="M62 334h36v42H62z" fill="#3b3128"/><path d="M102 334h36v42h-36z" fill="#3b3128"/><path d="M58 374h41v12c0 3-2 5-5 5H57c-3 0-4-3-3-5z" fill="#3b3128"/><path d="M142 374h-41v12c0 3 2 5 5 5h37c3 0 4-3 3-5z" fill="#3b3128"/><rect x="55" y="388" width="45" height="7" rx="2" fill="#0d1118"/><rect x="100" y="388" width="45" height="7" rx="2" fill="#0d1118"/><path d="M60 395v-3M68 395v-3M76 395v-3M84 395v-3M92 395v-3M108 395v-3M116 395v-3M124 395v-3M132 395v-3M140 395v-3" stroke="#3a4558" stroke-width="2"/><path d="M72 342h16M72 350h16M72 358h16M72 366h16M112 342h16M112 350h16M112 358h16M112 366h16" stroke="#c9b48a" stroke-width="2"/>'},
+ top:{
+  "Poletna srajca":'<path d="M60 88Q100 80 140 88L136 210H64Z" fill="#a9c8ec"/><path d="M60 88L44 99L41 142L61 145L67 118Z" fill="#a9c8ec"/><path d="M140 88L156 99L159 142L139 145L133 118Z" fill="#a9c8ec"/><path d="M41 136L61 139M159 136L139 139" stroke="#86a8d1" stroke-width="3"/><path d="M87 82L100 104L93 81ZM113 82L100 104L107 81Z" fill="#c9ddf4" stroke="#86a8d1"/><path d="M100 104V208" stroke="#86a8d1" stroke-width="1.5"/><g fill="#5d7fa8"><circle cx="100" cy="120" r="2"/><circle cx="100" cy="145" r="2"/><circle cx="100" cy="170" r="2"/><circle cx="100" cy="195" r="2"/></g><rect x="70" y="114" width="20" height="22" rx="2" fill="none" stroke="#86a8d1" stroke-width="1.5"/><rect x="110" y="114" width="20" height="22" rx="2" fill="none" stroke="#86a8d1" stroke-width="1.5"/><path d="M62 89L84 84V91L63 96ZM138 89L116 84V91L137 96Z" fill="'+NV+'"/>',
+  "Zimski puli":'<path d="M60 88Q100 80 140 88L136 210H64Z" fill="#2a3954"/><path d="M60 88L44 99L40 207L56 209L67 122Z" fill="#2a3954"/><path d="M140 88L156 99L160 207L144 209L133 122Z" fill="#2a3954"/><path d="M60 90L84 85L86 100L62 106ZM140 90L116 85L114 100L138 106Z" fill="#1d283d"/><rect x="64" y="197" width="72" height="13" fill="#202c44"/><path d="M70 198v11M78 198v11M86 198v11M94 198v11M102 198v11M110 198v11M118 198v11M126 198v11" stroke="#2f3f5e" stroke-width="1.5"/><path d="M40 199l16 2M160 199l-16 2" stroke="#202c44" stroke-width="8"/><path d="M86 83L100 106L114 83Z" fill="#a9c8ec"/><path d="M86 83L100 106L114 83" fill="none" stroke="#202c44" stroke-width="4"/>'},
+ jk:{
+  "Vetrovka":'<path d="M57 88Q100 78 143 88L139 216H61Z" fill="#1f2e4a"/><path d="M57 88L42 99L38 208L56 210L65 122Z" fill="#1f2e4a"/><path d="M143 88L158 99L162 208L144 210L135 122Z" fill="#1f2e4a"/><path d="M85 79Q100 74 115 79L113 93Q100 88 87 93Z" fill="#16223a"/><path d="M100 90V216" stroke="#5b6b88" stroke-width="2"/><rect x="61" y="206" width="78" height="10" fill="#16223a"/><path d="M38 200l18 2M162 200l-18 2" stroke="#16223a" stroke-width="8"/><rect x="108" y="112" width="24" height="7" rx="1" fill="#d6dce6"/><path d="M68 118h20" stroke="#16223a" stroke-width="2"/>',
+  "Anorak":'<path d="M69 94C64 36 136 36 131 94Z" fill="#26344f"/><path d="M56 88Q100 78 144 88L142 238H58Z" fill="#33435f"/><path d="M56 88L41 99L37 210L56 212L65 122Z" fill="#33435f"/><path d="M144 88L159 99L163 210L144 212L135 122Z" fill="#33435f"/><path d="M94 86H106V238H94Z" fill="#2a3852"/><path d="M100 90V238" stroke="#7d8ca6" stroke-width="1.5"/><path d="M59 200Q100 206 141 200" stroke="#26344f" stroke-width="2" fill="none"/><rect x="64" y="208" width="26" height="20" rx="3" fill="#2a3852"/><rect x="110" y="208" width="26" height="20" rx="3" fill="#2a3852"/><rect x="64" y="208" width="26" height="6" rx="2" fill="#26344f"/><rect x="110" y="208" width="26" height="6" rx="2" fill="#26344f"/><path d="M37 202l19 2M163 202l-19 2" stroke="#26344f" stroke-width="8"/><rect x="108" y="114" width="24" height="7" rx="1" fill="#d6dce6"/>',
+  "Bunda":'<path d="M53 90Q100 76 147 90L146 246H54Z" fill="#1a2540"/><path d="M53 90L36 100L33 211L56 214L64 124Z" fill="#1a2540"/><path d="M147 90L164 100L167 211L144 214L136 124Z" fill="#1a2540"/><g stroke="#2a3a60" stroke-width="2.5" fill="none"><path d="M55 120Q100 126 145 120M55 146Q100 152 145 146M55 172Q100 178 145 172M55 198Q100 204 145 198M55 224Q100 230 145 224"/><path d="M36 128l26 2M35 156l25 2M34 184l24 2M164 128l-26 2M165 156l-25 2M166 184l-24 2"/></g><path d="M100 92V246" stroke="#5b6b88" stroke-width="2"/><ellipse cx="100" cy="87" rx="27" ry="9" fill="#111a2e"/><path d="M33 203l23 3M167 203l-23 3" stroke="#111a2e" stroke-width="9"/><rect x="110" y="106" width="24" height="7" rx="1" fill="#d6dce6"/>'},
+ cap:{
+  "Poletna":'<path d="M75 47C75 16 125 16 125 47Z" fill="'+NV+'"/><path d="M73 45Q100 50 129 44L134 50Q100 59 70 50Z" fill="#141f33"/><circle cx="100" cy="35" r="4.5" fill="#d4a92a"/><path d="M100 22V45" stroke="#2c3d5f" stroke-width="1.5"/>',
+  "Zimska":'<path d="M74 50C74 12 126 12 126 50Z" fill="'+NV+'"/><rect x="73" y="40" width="54" height="12" rx="4" fill="#16223a"/><path d="M80 41v10M87 41v10M94 41v10M101 41v10M108 41v10M115 41v10M122 41v10" stroke="#2c3d5f" stroke-width="1.5"/><circle cx="100" cy="30" r="4" fill="#d4a92a"/>'}
+};
+var ARTBOX={kapa:"64 8 72 54",majica:"30 72 140 146",jakna:"26 34 148 218",hlace:"56 196 88 186",cevlji:"50 330 100 68"};
+function artPart(cat,v){if(cat==="kapa")return ART.cap[v]||"";if(cat==="majica")return ART.top[v]||"";if(cat==="jakna")return ART.jk[v]||"";if(cat==="hlace")return ART.pants;if(cat==="cevlji")return ART.shoe[v]||"";return ""}
+function svgEl(box,inner,cls){var w=document.createElement("span");w.className=cls||"";w.innerHTML='<svg viewBox="'+box+'" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">'+inner+'</svg>';return w}
+function figure(x,cls){return svgEl("28 6 144 394",ART.pants+(ART.shoe[x.cevlji]||"")+ART.skin+(ART.top[x.majica]||"")+(ART.jk[x.jakna]||"")+ART.head+(ART.cap[x.kapa]||""),cls||"ob-fig")}
+function partIcon(cat,v){if(cat==="jakna"&&v==="Brez")return svgEl("0 0 40 40",'<circle cx="20" cy="20" r="13" fill="none" stroke="currentColor" stroke-width="3" opacity=".45"/><path d="M11 29L29 11" stroke="currentColor" stroke-width="3" opacity=".45"/>',"ob-pi");return svgEl(ARTBOX[cat],artPart(cat,v),"ob-pi")}
+
+/* oblacila */
+var UNI=[],UNIERR=false,UNIDATE=null;
+var OB=[["kapa","Kapa",["Poletna","Zimska"]],["majica","Zgoraj",["Poletna srajca","Zimski puli"]],["jakna","Jakna",["Brez","Vetrovka","Anorak","Bunda"]],["hlace","Hlače",["Taktične"]],["cevlji","Čevlji",["Letni","Zimski","Terenski"]]];
+var WDN=["nedelja","ponedeljek","torek","sreda","četrtek","petek","sobota"];
+function nextSchoolDay(){var d=today0();d.setDate(d.getDate()+1);while(d.getDay()===0||d.getDay()===6)d.setDate(d.getDate()+1);return d}
+function dayLabel(di){var n=daysTo(di),d=dparse(di),w=WDN[d.getDay()];return (n===0?"Danes, ":n===1?"Jutri, ":"")+(n<=1?w:w.charAt(0).toUpperCase()+w.slice(1))+" "+d.getDate()+". "+(d.getMonth()+1)+"."}
+async function loadUni(){
+  var r=await sb.from("uniform").select("*").gte("day",iso(today0())).order("day");
+  if(r.error){UNIERR=true;UNI=[]}else{UNIERR=false;UNI=r.data||[]}
+  if(VIEW==="oblacila")renderUni();renderUniSoon();
+}
+function uniFor(di){return UNI.filter(function(x){return x.day===di})[0]||null}
+function uniPrev(x){var L=UNI.filter(function(y){return y.day<x.day});return L.length?L[L.length-1]:null}
+function uniGrid(x){var w=mk("div",null,"ob-w"),g=mk("div",null,"ob-g"),pv=uniPrev(x);w.appendChild(figure(x));OB.forEach(function(o){var c=mk("div",null,"ob-i"+(pv&&pv[o[0]]!==x[o[0]]?" chg":""));c.appendChild(partIcon(o[0],x[o[0]]));var t=mk("div");t.appendChild(mk("small",o[1]));t.appendChild(mk("b",x[o[0]]||"–"));c.appendChild(t);g.appendChild(c)});w.appendChild(g);return w}
+function renderUni(){
+  $("oadd").classList.toggle("hide",!me.admin);
+  var h=$("obhero"),el=$("olist");h.textContent="";el.textContent="";
+  if(UNIERR)return setupMsg(h,"Lastnik mora v Supabase zagnati datoteko oblacila.sql.");
+  var nd=iso(nextSchoolDay()),td=iso(today0());
+  var show=uniFor(nd)?nd:(new Date().getHours()<12&&uniFor(td)?td:nd),x=uniFor(show);
+  var c=mk("div",null,"ob-hero"),hd=mk("div",null,"ob-d");hd.appendChild(mk("b",dayLabel(show)));c.appendChild(hd);
+  if(x){hd.appendChild(mk("span","Vnesel/-a: "+(x.author||"administrator")));c.appendChild(uniGrid(x));if(x.note)c.appendChild(mk("p",x.note,"ob-n"))}
+  else{var e=mk("div",null,"empty");e.style.padding="20px 10px";e.appendChild(mk("h3","Še ni vneseno"));e.appendChild(mk("p",me.admin?"Vnesi oblačila z gumbom spodaj.":"Administrator še ni vnesel oblačil za ta dan."));c.appendChild(e)}
+  if(me.admin){var a=mk("div",null,"ob-act");a.appendChild(bt(x?"Uredi":"Vnesi oblačila","pri",x?null:"plus",function(){openUni(show)}));
+    if(x)a.appendChild(bt("Izbriši","ghost dng",null,function(){delUni(x)}));c.appendChild(a)}
+  h.appendChild(c);
+  var rest=UNI.filter(function(y){return y.day!==show});
+  if(!rest.length)el.appendChild(mk("div","Za druge dni ni vnosov.","none2"));
+  rest.forEach(function(y){var r=mk("div",null,"ob-r");r.appendChild(dtBox(y.day,false));r.appendChild(figure(y));var em=mk("div",null,"em");em.appendChild(mk("b",dayLabel(y.day)));
+    em.appendChild(document.createTextNode(OB.map(function(o){return y[o[0]]}).filter(Boolean).join(" · ")+(y.note?" — "+y.note:"")));r.appendChild(em);
+    if(me.admin){r.appendChild(bt("Uredi","sm ghost",null,function(){openUni(y.day)}));r.appendChild(bt("Izbriši","sm ghost dng",null,function(){delUni(y)}))}
+    el.appendChild(r)});
+}
+function renderUniSoon(){
+  var old=document.querySelector("#soon .ob-s");if(old)old.remove();
+  var di=iso(nextSchoolDay()),x=uniFor(di);if(!x)return;
+  var el=$("soon"),b=mk("button",null,"ob-s");b.appendChild(figure(x));var t=mk("div");t.appendChild(mk("b","Oblačila za "+(daysTo(di)===1?"jutri":WDN[dparse(di).getDay()])));
+  t.appendChild(mk("small",[x.majica,x.jakna!=="Brez"?x.jakna:"",x.cevlji+" čevlji"].filter(Boolean).join(", ")));b.appendChild(t);b.onclick=function(){location.hash="#oblacila"};
+  el.insertBefore(b,el.firstChild);el.classList.remove("hide");
+}
+var UNISEL={};
+function fillUniOpts(x){
+  var w=$("oopts");w.textContent="";UNISEL={};
+  OB.forEach(function(o){UNISEL[o[0]]=x&&x[o[0]]?x[o[0]]:o[2][0];
+    var f=mk("div",null,"field");f.appendChild(mk("label",o[1]));var g=mk("div",null,"ob-o");g.setAttribute("role","group");g.setAttribute("aria-label",o[1]);
+    o[2].forEach(function(v){var b=mk("button");b.appendChild(partIcon(o[0],v));b.appendChild(mk("span",v));b.dataset.v=v;b.type="button";b.setAttribute("aria-pressed",UNISEL[o[0]]===v);b.onclick=function(){UNISEL[o[0]]=v;g.querySelectorAll("button").forEach(function(q){q.setAttribute("aria-pressed",q.dataset.v===v)})};g.appendChild(b)});
+    f.appendChild(g);w.appendChild(f)});
+}
+function openUni(di){
+  di=di||iso(nextSchoolDay());$("od").value=di;
+  var x=uniFor(di),src=x||(UNI.length?UNI[UNI.length-1]:null);
+  $("obt").textContent=x?"Uredi oblačila":"Vnesi oblačila";fillUniOpts(src);$("on").value=x&&x.note?x.note:"";openDlg("obd");
+}
+$("od").onchange=function(){var x=uniFor($("od").value);if(x){fillUniOpts(x);$("on").value=x.note||"";$("obt").textContent="Uredi oblačila"}};
+$("oadd").onclick=function(){var d=nextSchoolDay();d.setDate(d.getDate()+1);while(d.getDay()===0||d.getDay()===6)d.setDate(d.getDate()+1);openUni(iso(d))};
+$("obx").onclick=function(){closeDlg("obd")};$("obd").addEventListener("mousedown",function(e){if(e.target===$("obd"))closeDlg("obd")});
+$("obs").onclick=async function(){
+  var d=$("od").value;if(!d)return toast("Izberi dan.");if(daysTo(d)<0)return toast("Dan je že mimo.");
+  var v={day:d,note:$("on").value.trim()||null,author:me.name};OB.forEach(function(o){v[o[0]]=UNISEL[o[0]]});
+  $("obs").disabled=true;var q=await sb.from("uniform").upsert(v,{onConflict:"day"});$("obs").disabled=false;
+  if(q.error)return toast("Shranjevanje ni uspelo.");closeDlg("obd");toast("Oblačila shranjena.");loadUni();
+};
+async function delUni(x){if(!confirm("Izbrišem vnos za "+dayLabel(x.day)+"?"))return;var q=await sb.from("uniform").delete().eq("day",x.day);if(q.error)toast("Brisanje ni uspelo.");else{toast("Izbrisano.");loadUni()}}
 
 /* namestitev na telefon */
 var DEF=null,STANDALONE=matchMedia("(display-mode: standalone)").matches||navigator.standalone===true,IOS=/iphone|ipad|ipod/i.test(navigator.userAgent);
