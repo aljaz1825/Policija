@@ -128,7 +128,7 @@ dialog form,.stackd{display:grid;gap:12px}
 {
 const URL_="https://azbttrpklydxhfvjbpyc.supabase.co", KEY="sb_publishable_-5sVUYfiJjmGtxzytZV89g_6iNK3UtW";
 const CATS=[["hrana","Hrana","Kaj bi jedel?"],["pijaca","Pijača","Kaj bi pil?"],["igre","Igre","Kaj bi igrali?"],["namizne","Namizne igre","Katero namizno igro?"],["ostalo","Ostalo","Glasba, okraski, ideje …"]];
-const PID=["p1","p2","p3","p4"], COL=["#ffb3a7","#ffe08a","#a9d4ff","#b9ecc9"];
+const PID=["p1","p2","p3","p4","p5"], COL=["#ffb3a7","#ffe08a","#a9d4ff","#b9ecc9","#d9c2ff"];
 const $=i=>document.getElementById(i), esc=s=>String(s??"").replace(/[&<>"']/g,c=>"&#"+c.charCodeAt(0)+";");
 const LS={get(k){try{return localStorage.getItem("nl_"+k)}catch{return null}},set(k,v){try{localStorage.setItem("nl_"+k,v)}catch{}}};
 const demo=!/(^|\.)(policija1c\.top|github\.io|localhost)$/.test(location.hostname)||location.hash==="#predogled";
@@ -203,7 +203,7 @@ function calc(bills,paids){
   PID.forEach(p=>bal[p]=paid[p]-owes[p]);
   for(const {data:x} of paids){bal[x.from]+=x.cents;bal[x.to]-=x.cents}
   const left={...bal},tr=[];
-  for(;;){const s=[...PID].sort((a,b)=>left[a]-left[b]),f=s[0],t=s[3];if(left[f]>=0||left[t]<=0)break;
+  for(;;){const s=[...PID].sort((a,b)=>left[a]-left[b]),f=s[0],t=s[s.length-1];if(left[f]>=0||left[t]<=0)break;
     const c=Math.min(-left[f],left[t]);tr.push({from:f,to:t,cents:c});left[f]+=c;left[t]-=c}
   return {total,paid,owes,bal,tr};
 }
@@ -212,7 +212,7 @@ function money(){
   $("total").textContent=eur(c.total);
   $("debts").innerHTML=c.tr.map(t=>`<div class="debt"><span><b>${esc(name(t.from))}</b> plača <b>${esc(name(t.to))}</b></span><strong>${eur(t.cents)}</strong><button data-pay="${t.from},${t.to},${t.cents}">Poravnano</button></div>`).join("")||`<p style="margin-top:10px">${bl.length?"Vse je poravnano.":"Ko dodate prvi račun, se tu pokaže, kdo je komu dolžan."}</p>`;
   $("per").innerHTML=`<span class="h">Oseba</span><span class="h">Plačal</span><span class="h">Stanje</span>`+PID.map(p=>`<span class="nm">${dot(p)}${esc(name(p))}</span><span>${eur(c.paid[p])}</span><span class="${c.bal[p]>0?"pos":c.bal[p]<0?"neg":""}">${c.bal[p]>0?"dobi "+eur(c.bal[p]):c.bal[p]<0?"dolguje "+eur(-c.bal[p]):eur(0)}</span>`).join("");
-  $("bills").innerHTML=[...bl].reverse().map(r=>{const b=r.data,th=/^data:image\/jpeg;base64,[A-Za-z0-9+/=]+$/.test(b.thumb||"")?b.thumb:"";return `<div class="row" data-id="${esc(r.id)}">${r.hasPhoto?`<button class="th" data-do="photo" aria-label="Odpri sliko računa">${th?`<img src="${th}" alt="">`:"Slika"}</button>`:""}<div><b>${esc(b.desc||"Račun")}</b><div class="m">Plačal ${esc(name(b.payer))} · ${b.split.length===4?"za vse":"za: "+b.split.map(p=>esc(name(p))).join(", ")}</div></div><strong>${eur(b.cents)}</strong><button class="x" data-do="bedit" aria-label="Uredi račun">✎</button><button class="x" data-do="del" aria-label="Izbriši račun">×</button></div>`}).join("")||`<p class="empty">Ni še računov.</p>`;
+  $("bills").innerHTML=[...bl].reverse().map(r=>{const b=r.data,th=/^data:image\/jpeg;base64,[A-Za-z0-9+/=]+$/.test(b.thumb||"")?b.thumb:"";return `<div class="row" data-id="${esc(r.id)}">${r.hasPhoto?`<button class="th" data-do="photo" aria-label="Odpri sliko računa">${th?`<img src="${th}" alt="">`:"Slika"}</button>`:""}<div><b>${esc(b.desc||"Račun")}</b><div class="m">Plačal ${esc(name(b.payer))} · ${b.split.length===PID.length?"za vse":"za: "+b.split.map(p=>esc(name(p))).join(", ")}</div></div><strong>${eur(b.cents)}</strong><button class="x" data-do="bedit" aria-label="Uredi račun">✎</button><button class="x" data-do="del" aria-label="Izbriši račun">×</button></div>`}).join("")||`<p class="empty">Ni še računov.</p>`;
   $("paids").innerHTML=pd.length?`<h3 class="sp">Poravnave</h3>`+[...pd].reverse().map(r=>`<div class="row" data-id="${esc(r.id)}"><div>${esc(name(r.data.from))} je plačal ${esc(name(r.data.to))}</div><strong>${eur(r.data.cents)}</strong><button class="x" data-do="del" aria-label="Izbriši poravnavo">×</button></div>`).join(""):"";
 }
 
